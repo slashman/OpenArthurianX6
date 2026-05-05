@@ -11,7 +11,18 @@ const Loader = {
 			}
 		});
 
+		const tilesetListener = game.load.onFileComplete.add(function(progress, cacheKey, success) {
+			if (cacheKey === 'tilesets' && success) {
+				tilesetListener.detach();
+				const tilesetsInfo = game.cache.getJSON('tilesets');
+				tilesetsInfo.forEach(function(tileset){
+					game.load.spritesheet(tileset.id, tileset.file.replace("res/", "assets/"), tileset.tileWidth || 16, tileset.tileHeight || 16);
+				});
+			}
+		});
+
 		game.load.json('scenario', 'scenario/scenario.json');
+		game.load.json('tilesets', 'scenario/tilesets.json');
 
 		// TODO: Load the tileset based on the content packs related to the scenario
 		game.load.image('monsters', 'assets/monsters.png');
@@ -26,17 +37,10 @@ const Loader = {
 		game.load.image('blank', 'assets/blank.png')
 		game.load.image('white', 'assets/white.png')
 
-		game.load.spritesheet('player', 'assets/player.png', 16, 16);
-		game.load.spritesheet('mobs', 'assets/mobs.png', 16, 16);
-		game.load.spritesheet('items', 'assets/items.png', 16, 16);
-		game.load.spritesheet('terrain', 'assets/terrain.png', 16, 16);
-
 		game.load.spritesheet('celestialBodies', 'assets/celestialBodies.png', 32, 32);
 		game.load.spritesheet('skies', 'assets/skies.png', 96, 42);
 
 		game.load.spritesheet('ui', 'assets/ui.png', 16, 16);
-
-		game.load.spritesheet('portraits', 'assets/portraits.png', 20, 20);
 
 		game.load.bitmapFont('pixeled', 'assets/font.png', 'assets/font.fnt');
 
