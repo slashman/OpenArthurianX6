@@ -553,9 +553,12 @@ class Mob {
 		var item = this.world.getItemAt(this.x + dx, this.y + dy, this.z);
 		if (item) {
 			const pickedQuantity = item.quantity;
+			// addItem() (via setItemAtSlot) deletes item.x/y/z once the item is held, so the
+			// chunk it came from must be captured before that, not looked up afterward.
+			const itemChunk = item.container;
 			const added = this.addItem(item);
 			if (added) {
-				this.world.removeItem(item);
+				itemChunk.removeItem(item);
 				if (item.quantity === 1) {
 					this.reportAction("Got a " + item.def.name);  
 				} else {

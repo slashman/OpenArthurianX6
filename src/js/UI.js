@@ -370,7 +370,9 @@ const UI = {
 	},
 
 	removeItemSprite: function(item) {
-		this.floorLayers[item.z].floorLayer.remove(item.sprite);
+		// item.z is deleted once the item is picked up (setItemAtSlot), but item.chunkZ
+		// (set when the item was added to its chunk) holds the same value and survives.
+		this.floorLayers[item.chunkZ].floorLayer.remove(item.sprite);
 		item.sprite.visible = false;
 	},
 
