@@ -712,6 +712,8 @@ const PlayerStateMachine = {
             return;
         }
         OAX6.UI.modeLabel.text = 'Exploration';
+        // Drop the last battle line ("Mob: action"), it is stale once combat is over
+        OAX6.UI.clearMessage();
         this.switchState(PlayerStateMachine.WORLD);
         this.player.world.activateAll();
         OAX6.UI.activeMob = this.player;
