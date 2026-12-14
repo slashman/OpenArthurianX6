@@ -38,6 +38,5 @@ module.exports = {
         } else if (Storage.saveGameExists()) {
             OAX6.runner.loadGame(this.game);
         }
-        OAX6.UI.showMessage("Welcome to OAX6 - Press F for Fullscreen");
     }
 }
