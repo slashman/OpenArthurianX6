@@ -1,0 +1,30 @@
+{
+  "assets": [
+    { "key": "dialogBack", "type": "image", "url": "dialogBack.png" },
+    { "key": "title", "type": "image", "url": "title.png" },
+    { "key": "bookBack", "type": "image", "url": "tempBook.png" },
+    { "key": "messageBack", "type": "image", "url": "messageBack.png" },
+    { "key": "inventory", "type": "image", "url": "inventory.png" },
+    { "key": "uiVariants", "type": "image", "url": "uiVariants_8x8.png" },
+    { "key": "mobDescription", "type": "image", "url": "mobDescription.png" },
+    { "key": "blank", "type": "image", "url": "blank.png" },
+    { "key": "white", "type": "image", "url": "white.png" },
+    { "key": "player", "type": "spritesheet", "url": "player.png", "width": 16, "height": 16 },
+    { "key": "mobs", "type": "spritesheet", "url": "mobs.png", "width": 16, "height": 16 },
+    { "key": "items", "type": "spritesheet", "url": "items.png", "width": 16, "height": 16 },
+    { "key": "terrain", "type": "spritesheet", "url": "terrain.png", "width": 16, "height": 16 },
+    { "key": "celestialBodies", "type": "spritesheet", "url": "celestialBodies.png", "width": 32, "height": 32 },
+    { "key": "skies", "type": "spritesheet", "url": "skies.png", "width": 96, "height": 42 },
+    { "key": "ui", "type": "spritesheet", "url": "ui.png", "width": 16, "height": 16 },
+    { "key": "portraits", "type": "spritesheet", "url": "portraits.png", "width": 20, "height": 20 },
+    { "key": "pixeled", "type": "bitmapFont", "textureUrl": "font.png", "atlasUrl": "font.fnt" },
+    { "key": "containerMedium", "type": "image", "url": "containerMedium.png" },
+    { "key": "mobContainer", "type": "image", "url": "mobContainer.png" },
+    { "key": "backpackContainer", "type": "image", "url": "backpack_test.png" },
+    { "key": "gravestone", "type": "image", "url": "gravestone.png" },
+    { "key": "grayFont", "type": "bitmapFont", "textureUrl": "grayFont.png", "atlasUrl": "font.fnt" },
+    { "key": "dark", "type": "bitmapFont", "textureUrl": "darkFont.png", "atlasUrl": "font.fnt" },
+    { "key": "notes-lute", "type": "audio", "url": ["lute.ogg"] },
+    { "key": "notes-harpsichord", "type": "audio", "url": ["harpsichord.ogg"] }
+  ]
+}
