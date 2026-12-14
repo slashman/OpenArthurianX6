@@ -5,7 +5,8 @@
     "chunkSize": 64,
     "chunksWidth": 4,
     "chunksHeight": 1,
-    "showSkybox": false
+    "showSkybox": false,
+    "showModeLabel": false
   },
   "startingState": {
     "_schema": {

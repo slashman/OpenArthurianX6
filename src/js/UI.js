@@ -137,6 +137,9 @@ const UI = {
 		}
 
 		this.modeLabel.anchor.set(0.5);
+		// Hidden unless the scenario opts in with "config": { "showModeLabel": true }
+		const scenarioConfig = (this.game.cache.getJSON('scenario') || {}).config || {};
+		this.modeLabel.visible = !!scenarioConfig.showModeLabel;
 
 		SkyBox.init(this.game, this.UILayer);
 
