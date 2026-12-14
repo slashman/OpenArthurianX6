@@ -18,16 +18,16 @@ const Loader = {
 				assetsInfo.assets.forEach(function(asset) {
 					switch (asset.type) {
 						case 'image':
-							game.load.image(asset.key, asset.url);
+							game.load.image(asset.key, `assets/${asset.url}`);
 							break;
 						case 'spritesheet':
-							game.load.spritesheet(asset.key, asset.url, asset.width, asset.height);
+							game.load.spritesheet(asset.key, `assets/${asset.url}`, asset.width, asset.height);
 							break;
 						case 'bitmapFont':
-							game.load.bitmapFont(asset.key, asset.textureUrl, asset.atlasUrl);
+							game.load.bitmapFont(asset.key, `assets/${asset.textureUrl}`, `assets/${asset.atlasUrl}`);
 							break;
 						case 'audio':
-							game.load.audio(asset.key, asset.url);
+							game.load.audio(asset.key, `assets/${asset.url}`);
 							break;
 					}
 				});
