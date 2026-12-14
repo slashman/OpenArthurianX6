@@ -100,7 +100,7 @@ window.OAX6 = {
 	AppearanceFactory,
 	PlayerStateMachine,
 	ObjectFactory,
-	version: '0.11.0'
+	version: '0.12.0'
 };
 
 module.exports = OAX6;
