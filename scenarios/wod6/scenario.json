@@ -4,7 +4,8 @@
     "tileHeight": 16,
     "chunkSize": 64,
     "chunksWidth": 4,
-    "chunksHeight": 1
+    "chunksHeight": 1,
+    "showSkybox": false
   },
   "startingState": {
     "_schema": {

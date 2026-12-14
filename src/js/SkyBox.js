@@ -10,6 +10,12 @@ const skyboxMargin = 15;
 const SkyBox = {
   init(game, layer) {
     this.game = game;
+    // Disabled unless the scenario opts in with "config": { "showSkybox": true }
+    const scenarioInfo = game.cache.getJSON('scenario');
+    this.enabled = !!(scenarioInfo && scenarioInfo.config && scenarioInfo.config.showSkybox);
+    if (!this.enabled) {
+      return;
+    }
     this.skyboxLayer = this.game.add.group(layer);
     this.skyboxLayer.name = 'Skybox.skyboxLayer';
     this.skyBack = this.game.add.graphics(skyboxPosition.x, skyboxPosition.y, this.skyboxLayer);
@@ -35,6 +41,9 @@ const SkyBox = {
   },
   
   render () {
+    if (!this.enabled) {
+      return;
+    }
     const currentMinuteOfDay = OAX6.UI.player.world.currentMinuteOfDay;
     const currentHourOfDay = currentMinuteOfDay / 60; 
     const currentMinuteOfHour = ((currentMinuteOfDay % 60) / 60) * 100;
