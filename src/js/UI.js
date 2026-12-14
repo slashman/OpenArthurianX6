@@ -140,6 +140,8 @@ const UI = {
 		// Hidden unless the scenario opts in with "config": { "showModeLabel": true }
 		const scenarioConfig = (this.game.cache.getJSON('scenario') || {}).config || {};
 		this.modeLabel.visible = !!scenarioConfig.showModeLabel;
+		// Debug overlays (e.g. the "State N" label), hidden unless "config": { "showDebugInfo": true }
+		this.stateLabel.visible = !!scenarioConfig.showDebugInfo;
 
 		SkyBox.init(this.game, this.UILayer);
 
