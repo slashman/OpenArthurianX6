@@ -35,9 +35,13 @@ The games created by the engine are accessible from desktop (Windows, Mac, Linux
 - Keyboard: Movement will be done using the arrow keys, numpad or WASDpad.
 - Mouse and touch interfaces: Movement will be done by touching the map in the cardinal direction the player wants to move (without pathfinding). Drag and drop will be supported for inventory management.
 
+## Arthurian Studio
+
+[Arthurian Studio](https://github.com/slashman/arthurian-studio/) is the companion scenario creation tool for the engine. Use it to build your game's maps, NPCs, dialogs and other content without having to edit the data files by hand.
+
 ## Scripting and Programming
 
-The engine is made on JavaScript, and in case you are going to use it directly (without the scenario creation tools), it will provide a JavaScript API which you could use from your own game’s code. JavaScript is also used for scripting events and behaviors.
+The engine is made on JavaScript, and in case you are going to use it directly (without Arthurian Studio or other scenario creation tools), it will provide a JavaScript API which you could use from your own game’s code. JavaScript is also used for scripting events and behaviors.
 
 
 # Current Status
