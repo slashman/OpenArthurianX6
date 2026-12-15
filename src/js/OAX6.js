@@ -49,7 +49,7 @@ const OAX6 = {
 	},
 	newGame: function(game) {
 		const startingState = this.scenarioInfo.startingState;
-		const player = PlayerFactory.buildPlayer(game, undefined, 0, 0, 0);
+		const player = PlayerFactory.buildPlayer(game, undefined, 0, 0, 0, startingState.player);
 		UI.setActiveMob(player);
 		UI.player = player; // TODO: Remove
 		const world = new World();
