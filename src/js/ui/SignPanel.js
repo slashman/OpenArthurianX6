@@ -17,11 +17,11 @@ const SignPanel = {
 			wordWrap: true,
 			wordWrapWidth: 202,
 			font: 'UltimaRunes',
-			fontSize: 48,
+			fontSize: 24,
 			fill: '#bbbbbb'
 		});
 		this.textOverlay.setTextBounds(57, 39, 202, 121);
-		this.textOverlay.lineSpacing = -16;
+		this.textOverlay.lineSpacing = -8;
         this.background.inputEnabled = true;
         this.background.events.onInputDown.add((element, pointer) => { 
             this.hide();

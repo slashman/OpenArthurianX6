@@ -1,2 +1,1 @@
-Piano assets from https://github.com/aswanthkoleri/Web-Piano/blob/master/assets/aud/keys.mp3
-Title screen https://opengameart.org/content/fortress-backgroundstoryboard-image by Joakim Persson
+Gravestone runic font: Futhark Adapted by Geoffrey Gaillard, SIL Open Font License 1.1 (assets/FutharkAdapted-OFL.txt), https://fontlibrary.org/en/font/futhark-adapted
