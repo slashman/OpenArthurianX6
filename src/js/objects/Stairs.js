@@ -1,5 +1,7 @@
 const circular = require('circular-functions');
 
+const Timer = require('../Timer');
+
 class Stairs {
 	constructor() {
 		this._c = circular.register('Stairs');
@@ -17,6 +19,14 @@ class Stairs {
 		if (mob.world.isSolid(targetX, targetY, targetZ)) {
 			OAX6.UI.showMessage("Can't use stairs, solid destination");
 			return;
+		}
+		const { PlayerStateMachine, UI } = OAX6;
+		const occupant = mob.world.getMobAt(targetX, targetY, targetZ);
+		// Same rule as walking: while exploring, the party doesn't block the way
+		const canShare = occupant && occupant.isPartyMember() && mob === UI.activeMob && PlayerStateMachine.state === PlayerStateMachine.WORLD;
+		if (occupant && !canShare) {
+			mob.reportAction("Climb - Blocked");
+			return Timer.delay(500);
 		}
 
 		mob.x = targetX;

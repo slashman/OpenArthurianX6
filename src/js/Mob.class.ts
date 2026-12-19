@@ -88,7 +88,7 @@ class Mob {
 	private async act():Promise<void> {
 		if (this.isPartyMember() && PlayerStateMachine.state === PlayerStateMachine.COMBAT){
 			PlayerStateMachine.actionEnabled = true;
-			OAX6.UI.activeMob = this;
+			OAX6.UI.setCombatTurn(this);
 			return Promise.resolve();
 		}
 		if (!PlayerStateMachine.allowMobsActing()) {

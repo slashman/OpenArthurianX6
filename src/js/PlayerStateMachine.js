@@ -597,7 +597,7 @@ const PlayerStateMachine = {
     },
 
     tryToEndCombat: function (panickedAreDangerous) {
-        if (this.player.world.isSafeAround(this.player.x, this.player.y, this.player.alignment, panickedAreDangerous)){
+        if (this.player.world.isPartySafe(panickedAreDangerous)){
             this.endCombat();
             OAX6.UI.showMessage("Combat is over!");
             OAX6.UI.hideMarker();
@@ -715,8 +715,10 @@ const PlayerStateMachine = {
         // Drop the last battle line ("Mob: action"), it is stale once combat is over
         OAX6.UI.clearMessage();
         this.switchState(PlayerStateMachine.WORLD);
+        // Give control back to the player first, the active mob isn't activated
+        OAX6.UI.setActiveMob(this.player);
+        OAX6.UI.updateFOV();
         this.player.world.activateAll();
-        OAX6.UI.activeMob = this.player;
         this.enableAction();
     },
 
@@ -860,22 +862,6 @@ const PlayerStateMachine = {
         var partyDead = this.player.party.find(m=>m.hp.current>0) === undefined;
 
         return this.player.hp.current <= 0 && partyDead;
-    },
-
-    getPartyBoundingBox: function() {
-        const player = this.player;
-        const party = ([player]).concat(player.party);
-
-        let bbox = { x1: Infinity, y1: Infinity, x2: -Infinity, y2: -Infinity };
-
-        party.forEach((mob) => {
-            bbox.x1 = Math.min(bbox.x1, mob.x);
-            bbox.y1 = Math.min(bbox.y1, mob.y);
-            bbox.x2 = Math.max(bbox.x2, mob.x);
-            bbox.y2 = Math.max(bbox.y2, mob.y);
-        });
-
-        return bbox;
     },
 
     allowMobsActing() {

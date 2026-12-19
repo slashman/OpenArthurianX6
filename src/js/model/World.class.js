@@ -136,7 +136,10 @@ World.prototype = {
 			.then(()=>{
 				OAX6.UI.hideMarker();
 			});
-			nextActor.act()
+			// Follow the fight to other floors, with a pause so it's clear where the action happens
+			const viewChanged = nextActor.getNearbyTarget() && OAX6.UI.showFight(nextActor);
+			(viewChanged ? Timer.delay(250) : Promise.resolve())
+			.then(()=>nextActor.act())
 			.then(()=>{
 				if (OAX6.UI.activeMob !== nextActor){
 					OAX6.UI.hideMarker();
@@ -253,7 +256,8 @@ World.prototype = {
 			diagonalMovement: PF.DiagonalMovement.Always
 		});
 		const path = finder.findPath(range, range, toX, toY, grid);
-		if (path.length == 0){
+		if (path.length < 2){
+			// There's no path, or both are in the same position
 			return {dx:0, dy:0};
 		}
 		return {
@@ -272,37 +276,32 @@ World.prototype = {
 			this.mobs.unshift(player);
 		}
 	},
-	isSafeAround: function(x, y, alignment, panickedAreDangerous){
-		const dangerousMob = this.mobs.find((m) => {
-			const isDangerous = m.alignment !== Constants.Alignments.NEUTRAL &&
-				m.alignment !== alignment &&
-				Geo.flatDist(x,y,m.x,m.y) < COMBAT_DISTANCE;
-			if (isDangerous && !panickedAreDangerous && m.isPanicked) {
-				return false;
-			}
-			return isDangerous;
-		});
-		return !dangerousMob;
+	/**
+	 * @returns true if there are no enemies close to any of the party members
+	 */
+	isPartySafe: function(panickedAreDangerous){
+		const { player } = OAX6.UI;
+		return !this.mobs.find(m =>
+			m.alignment !== Constants.Alignments.NEUTRAL &&
+			m.alignment !== player.alignment &&
+			(panickedAreDangerous || !m.isPanicked) &&
+			this.isNearParty(m)
+		);
+	},
+	/**
+	 * @returns true if the mob is close to a living party member, on the same floor
+	 */
+	isNearParty: function(mob){
+		const { player } = OAX6.UI;
+		return [player].concat(player.party).some(p =>
+			!p.dead && p.z === mob.z && Geo.flatDist(p.x, p.y, mob.x, mob.y) < COMBAT_DISTANCE
+		);
 	},
 	activateAll: function(){
 		this.mobs.forEach(m=>m.activate());	
 	},
 	isInCombat: function(mob) {
-		if (mob.hasBeenAttacked) {
-			return true;
-		}
-		const bbox = OAX6.PlayerStateMachine.getPartyBoundingBox();
-		const width = bbox.x2 - bbox.x1;
-		const height = bbox.y2 - bbox.y1;
-		const x = bbox.x1 + width / 2;
-		const y = bbox.y1 + height / 2;
-
-		const dx = Math.abs(mob.x - x) - width / 2;
-		const dy = Math.abs(mob.y - y) - height / 2;
-
-		const dist = Geo.flatDist(0, 0, dx, dy);
-
-		return (dist < COMBAT_DISTANCE);
+		return mob.hasBeenAttacked || this.isNearParty(mob);
 	},
 	// Changes the intent of all enemy mobs with 'waitCommand' intent to 'seekPlayer'
 	activateHostile() {

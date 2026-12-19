@@ -200,6 +200,7 @@ const UI = {
 		this.fovBlockLayer.y = (this.activeMob.y - Constants.FOV_RADIUS - 1) * TILE_HEIGHT;
 
 		// Make sure we are displaying the correct storie
+		this.viewedFloor = this.activeMob.z;
 		for (let i = 0; i < 3; i++) {
 			this.floorLayers[i].baseGroup.visible = this.activeMob.z >= i;
 		}
@@ -564,6 +565,40 @@ const UI = {
   setActiveMob(mob) {
   	this.game.camera.follow(mob.sprite);
 	this.activeMob = mob;
+  },
+  /**
+   * Gives the combat turn to a party member. The view stays on the player, unless the member is on another floor
+   */
+  setCombatTurn(mob) {
+	this.activeMob = mob;
+	const viewedMob = !this.player.dead && this.player.z === mob.z ? this.player : mob;
+	const viewChanged = this.game.camera.target !== viewedMob.sprite;
+	if (viewChanged) {
+		this.game.camera.follow(viewedMob.sprite);
+	}
+	// The previous member might have taken the stairs, leaving another floor on display
+	if (viewChanged || this.viewedFloor !== mob.z) {
+		this.updateFOV();
+	}
+  },
+  /**
+   * Shows the floor where a mob is about to fight, as seen by the party members who are there
+   *
+   * @returns true if the view had to change
+   */
+  showFight(mob) {
+	const witnesses = [this.player].concat(this.player.party).filter(m => !m.dead && m.z === mob.z);
+	if (!witnesses.length) {
+		return false; // Nobody is there to see it
+	}
+	if (this.viewedFloor === mob.z && witnesses.find(m => m.sprite === this.game.camera.target)) {
+		return false;
+	}
+	const distance = m => Geo.flatDist(m.x, m.y, mob.x, mob.y);
+	const closest = witnesses.sort((a, b) => distance(a) - distance(b))[0];
+	this.setActiveMob(witnesses.includes(this.player) ? this.player : closest);
+	this.updateFOV();
+	return true;
   },
   getActiveMobIndex() {
   	if (this.activeMob == this.player) {
