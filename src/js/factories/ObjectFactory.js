@@ -30,6 +30,7 @@ const ObjectFactory = {
 		}
 		Object.assign(gameObject, objectData, objectData.properties);
 		delete gameObject.properties;
+		delete gameObject.propertytypes; // Tiled metadata, can't be serialized when saving
 		if (gameObject.defid) {
 			gameObject.def = this.getDefinitionById(gameObject.defid);
 		}
