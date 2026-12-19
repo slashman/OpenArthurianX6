@@ -29,6 +29,9 @@ Chunk.prototype = {
 		}
 		return false;
 	},
+	hasFloor: function(z) {
+		return !!this.solidMasks[z];
+	},
 	isOpaque: function(x, y, z){
 		return this.opaqueMasks[z][x][y];
 	},
@@ -163,8 +166,8 @@ Chunk.prototype = {
 				gridClone.setWalkableAt(door.chunkX, door.chunkY, true);
 			}
 		});
-		// Prevent walking thru stairs
-		this.objects.filter(o => o.z === z && o.type == 'Stairs').forEach(stairs => gridClone.setWalkableAt(stairs.chunkX, stairs.chunkY, false));
+		// Prevent walking thru stairs and teleporters
+		this.objects.filter(o => o.z === z && (o.type == 'Stairs' || o.type == 'Teleporter')).forEach(o => gridClone.setWalkableAt(o.chunkX, o.chunkY, false));
 		return this.findPath(from, to, z, gridClone, true)
 	},
 

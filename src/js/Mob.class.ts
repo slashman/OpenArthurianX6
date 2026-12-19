@@ -387,7 +387,8 @@ class Mob {
 					await this.world.vanishNearbyMobs(this, this.alignment, 20);
 					break;
 				case 'teleportToWorld':
-					// TODO: Look at the repo history to implement this.
+					// Fighting mobs would be left behind, use 'endCombat' before this if needed
+					this.world.teleportParty(a.value);
 					break;
 				case 'endCombat':
 					await PlayerStateMachine.endCombat();
@@ -510,6 +511,14 @@ class Mob {
 
 			return Promise.resolve().then(() => object.use(this, dx, dy))
 		}
+		if (object && !object.hidden && object.type == 'Teleporter') {
+			// Only the player decides when to travel, the party comes along
+			if (this === OAX6.UI.player) {
+				return object.use(this, dx, dy);
+			}
+			this.reportAction("Move - Blocked");
+			return Timer.delay(500);
+		}
 		// Position changes before the tween to "reserve" the spot
 		this.x += dx;
 		this.y += dy;
@@ -531,6 +540,15 @@ class Mob {
 		this.y = y;
 		this.sprite.x = this.x * 16;
 		this.sprite.y = this.y * 16;
+	}
+	/*
+	 * Moves the mob to any position and floor of the world, interrupting its current step.
+	 */
+	private teleportTo (x: number, y: number, z: number): void {
+		OAX6.UI.finishTween(this.sprite);
+		this.z = z;
+		this.relocate(x, y);
+		OAX6.UI.floorLayers[z].mobsLayer.add(this.sprite);
 	}
 	private addItem(item: any): boolean {
 		const backpack = this.getBackpack();

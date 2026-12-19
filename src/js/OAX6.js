@@ -83,6 +83,7 @@ const OAX6 = {
 		UI.player = player; // TODO: Remove
 		Bus.listen('addToParty', npc => player.addMobToParty(npc));
 		Bus.listen('removeFromParty', npc => player.removeFromParty(npc));
+		player.world.setConfig(this.scenarioInfo.config); // The world might have grown since the game was saved
 		WorldLoader.restoreWorld(player.world);
 		UI.updateFOV();
 		UI.restoreComponentState();

@@ -37,6 +37,23 @@ The maps should have the following layers:
   - Objects
   - Terrain
 
+Teleporters
+-----------
+To connect two places of the world (ladders, cave entrances, moongates), add an object of type `Teleporter` to the Objects layer, with these custom properties:
+
+- appearanceId: Points to Appearances
+- isFloor: true to draw it below the mobs
+- targetMap: Name of the destination map in `scenario.json`
+- targetX, targetY: Position inside the destination map
+- targetZ: Floor in the destination map, 0 by default
+- description: Shown when looking at it, optional
+
+The player's party comes along. Teleporters work one way, so place another one in the destination to come back.
+
+NPC triggers can do the same with the `teleportToWorld` action: `{ "type": "teleportToWorld", "value": { "map": "covetous3", "x": 12, "y": 34, "z": 0 } }`
+
+Maps which shouldn't be reachable by walking, such as dungeons, must not be next to other maps in the `scenario.json` grid: leave an empty row or column between them. Places without a map are solid. Remember to increase `chunksWidth` and `chunksHeight` to fit all maps.
+
 Scenario Data
 =============
 Set your scenario data in `scenarios/wod6/scenario.json`

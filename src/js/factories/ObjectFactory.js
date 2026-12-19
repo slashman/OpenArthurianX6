@@ -5,6 +5,7 @@ const PlayerStateMachine = require('../PlayerStateMachine');
 const Stairs = require('../objects/Stairs');
 const Lever = require('../objects/Lever');
 const Sign = require('../objects/Sign');
+const Teleporter = require('../objects/Teleporter');
 
 const ObjectFactory = {
 	init(objectTypes) {
@@ -22,6 +23,8 @@ const ObjectFactory = {
 			gameObject = new Lever();
 		} else if (objectData.type == 'Sign') {
 			gameObject = new Sign();
+		} else if (objectData.type == 'Teleporter') {
+			gameObject = new Teleporter();
 		} else {
 			gameObject = {};
 		}

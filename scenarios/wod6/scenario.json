@@ -4,7 +4,7 @@
     "tileHeight": 16,
     "chunkSize": 64,
     "chunksWidth": 4,
-    "chunksHeight": 1,
+    "chunksHeight": 3,
     "showSkybox": false,
     "showModeLabel": false,
     "showDebugInfo": false
@@ -69,6 +69,12 @@
       "filename": "eastForest.json",
       "x": 3,
       "y": 0
+    },
+    {
+      "name": "covetous3",
+      "filename": "covetous-3.json",
+      "x": 0,
+      "y": 2
     }
   ],
   "scenes": {

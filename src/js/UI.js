@@ -263,8 +263,37 @@ const UI = {
 		return new Promise(resolve => {
 			const tween = this.tween(sprite);
 			tween.to(to, time);
-			tween.onComplete.add(resolve, this);
+			sprite.currentTween = tween;
+			tween.onComplete.add(() => {
+				if (sprite.currentTween === tween) {
+					sprite.currentTween = null;
+				}
+				resolve();
+			});
 			tween.start();
+		});
+	},
+	/**
+	 * Cuts short the tween started by executeTween, resolving its promise so whoever awaits it can continue
+	 */
+	finishTween: function(sprite){
+		if (sprite.currentTween) {
+			sprite.currentTween.stop(true);
+		}
+	},
+	/**
+	 * Fades the whole screen to black. It stays black until fadeIn is called
+	 */
+	fadeOut: function(time){
+		return new Promise(resolve => {
+			this.game.camera.onFadeComplete.addOnce(resolve);
+			this.game.camera.fade(0x000000, time, true);
+		});
+	},
+	fadeIn: function(time){
+		return new Promise(resolve => {
+			this.game.camera.onFadeComplete.addOnce(resolve);
+			this.game.camera.fadeIn(0x000000, time, true);
 		});
 	},
 	showMessage: function(message){

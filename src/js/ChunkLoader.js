@@ -19,6 +19,14 @@ const ChunkLoader = {
 		this.game = game;
 	},
 
+	hasChunk(chunkX, chunkY) {
+		return !!this.__maps[`chunk_${chunkX}-${chunkY}`];
+	},
+
+	getMapByName(name) {
+		return Object.values(this.__maps).find(m => m.name === name);
+	},
+
 	getChunk(chunkX, chunkY, world) {
 		const mapId = `chunk_${chunkX}-${chunkY}`;
 		const mapData = this.__maps[mapId];

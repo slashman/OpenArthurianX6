@@ -231,7 +231,9 @@ World.prototype = {
 				const worldX = from.x - range + x;
 				const worldY = from.y - range + y;
 				const solid = this.isSolid(worldX, worldY, z);
-				grid.setWalkableAt(x, y, !solid);
+				const object = !solid && this.getObjectAt(worldX, worldY, z);
+				const isTeleporter = !!object && object.type == 'Teleporter';
+				grid.setWalkableAt(x, y, !solid && !isTeleporter);
 				if (!solid && removeAlignment) {
 					const mob = this.getMobAt(worldX, worldY, z);
 					if (mob && mob.alignment == removeAlignment)
@@ -352,6 +354,10 @@ World.prototype = {
 	_getFromChunk(x, y, z, functionName) {
 		const chunkX = Math.floor(x / this.chunkSize);
 		const chunkY = Math.floor(y / this.chunkSize);
+		if (!ChunkLoader.hasChunk(chunkX, chunkY)) {
+			// There's no map here: nobody can walk or see into it
+			return functionName === 'isSolid' || functionName === 'isOpaque' ? true : null;
+		}
 		const chunk = this._getChunk(chunkX, chunkY);
 		const chunkInX = x % this.chunkSize;
 		const chunkInY = y % this.chunkSize;
@@ -421,6 +427,67 @@ World.prototype = {
 			chunkData.mobs.forEach(m => m.activate());
 			return chunkData.chunk;
 		}
+	},
+
+	/**
+	 * Takes the player and its party to a position inside one of the scenario maps.
+	 *
+	 * @param {*} destination { map: name of the map, x, y, z: position inside the map }
+	 * @returns false if the destination is not valid, in which case nobody moves
+	 */
+	teleportParty({ map, x, y, z = 0 }) {
+		const mapData = ChunkLoader.getMapByName(map);
+		if (!mapData) {
+			console.error(`Can't teleport, map [${map}] is not in the scenario`);
+			return false;
+		}
+		const worldX = mapData.x * this.chunkSize + x;
+		const worldY = mapData.y * this.chunkSize + y;
+		if (!this._getChunk(mapData.x, mapData.y).hasFloor(z) || this.isSolid(worldX, worldY, z)) {
+			console.error(`Can't teleport, invalid position ${x},${y},${z} in map [${map}]`);
+			return false;
+		}
+		const player = OAX6.UI.player;
+		const travellers = [player].concat(player.party.filter(m => !m.dead));
+		const positions = this._getFreePositionsAround(worldX, worldY, z, travellers);
+		travellers.forEach((mob, i) => {
+			// If there's not enough room, share the spot with the player
+			const position = positions[i] || positions[0] || { x: worldX, y: worldY };
+			mob.teleportTo(position.x, position.y, z);
+		});
+		OAX6.UI.updateFOV();
+		return true;
+	},
+
+	/**
+	 * Finds a spot for each of the mobs, walking outwards from a position so nobody ends up behind a wall
+	 */
+	_getFreePositionsAround(x, y, z, mobs) {
+		const MAX_DISTANCE = 5;
+		const free = [];
+		const pending = [{ x, y }];
+		const visited = { [`${x}-${y}`]: true };
+		while (pending.length && free.length < mobs.length) {
+			const current = pending.shift();
+			const mob = this.getMobAt(current.x, current.y, z);
+			if ((!mob || mobs.includes(mob)) && !this.getObjectAt(current.x, current.y, z)) {
+				free.push(current);
+			}
+			for (let dx = -1; dx <= 1; dx++) {
+				for (let dy = -1; dy <= 1; dy++) {
+					const next = { x: current.x + dx, y: current.y + dy };
+					const key = `${next.x}-${next.y}`;
+					if (visited[key] || Math.abs(next.x - x) > MAX_DISTANCE || Math.abs(next.y - y) > MAX_DISTANCE) {
+						continue;
+					}
+					if (this.canMoveFrom(current.x, current.y, z, dx, dy)) {
+						visited[key] = true;
+						pending.push(next);
+					}
+				}
+			}
+		}
+		return free;
 	},
 
 	vanishNearbyMobs(position, alignment, range) {
