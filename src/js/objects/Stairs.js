@@ -22,6 +22,9 @@ class Stairs {
 		mob.x = targetX;
 		mob.y = targetY;
 		mob.z = targetZ;
+		if (mob === OAX6.UI.player) {
+			mob.world.setPlayerArrival(targetX, targetY, targetZ);
+		}
 
 		var dir = OAX6.UI.selectDir(dx, dy);
 		mob.sprite.animations.play('walk_'+dir, OAX6.UI.WALK_FRAME_RATE);

@@ -130,10 +130,13 @@ class Mob {
 		let subIntent = this.intent; // While we have a general intent, it may change for this action
 		if (this.isPartyMember()){
 			//TODO: Fix issue with pathfinding empty routes to player
-			if (this.x === player.x && this.y === player.y){
+			if (this.x === player.x && this.y === player.y && this.z === player.z){
 				//TODO: Move to an open space?
 				subIntent = 'waitCommand';
 			} else if (this.z != player.z){
+				if (PlayerStateMachine.state === PlayerStateMachine.WORLD) {
+					return this.followToPlayerFloor();
+				}
 				subIntent = 'waitCommand';
 			} else {
 				subIntent = 'seekPlayer';
@@ -334,6 +337,20 @@ class Mob {
 		} else {
 			return this.bumpOnDirection(dx, dy);
 		}
+	}
+	/*
+	 * Comes out of the stairs the player used, once nobody is standing on them
+	 */
+	private async followToPlayerFloor(): Promise<void> {
+		const stairs = this.world.getPlayerArrival();
+		const occupant = stairs && this.world.getMobAt(stairs.x, stairs.y, stairs.z);
+		if (stairs && !occupant) {
+			this.teleportTo(stairs.x, stairs.y, stairs.z);
+		} else if (!occupant || !occupant.isPartyMember()) {
+			// Can't come from the stairs, don't get left behind
+			this.world.bringToPlayer(this);
+		}
+		return Timer.delay(100);
 	}
 	private async bumpTowards(targetMob: Mob): Promise<void> {
 		const nextStep = this.world.findNearPath(this, targetMob, this.z, this.alignment, true);

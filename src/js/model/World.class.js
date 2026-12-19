@@ -232,8 +232,9 @@ World.prototype = {
 				const worldY = from.y - range + y;
 				const solid = this.isSolid(worldX, worldY, z);
 				const object = !solid && this.getObjectAt(worldX, worldY, z);
-				const isTeleporter = !!object && object.type == 'Teleporter';
-				grid.setWalkableAt(x, y, !solid && !isTeleporter);
+				// Stepping on these would take the mob somewhere else
+				const isPassage = !!object && (object.type == 'Stairs' || object.type == 'Teleporter');
+				grid.setWalkableAt(x, y, !solid && !isPassage);
 				if (!solid && removeAlignment) {
 					const mob = this.getMobAt(worldX, worldY, z);
 					if (mob && mob.alignment == removeAlignment)
@@ -456,6 +457,42 @@ World.prototype = {
 			mob.teleportTo(position.x, position.y, z);
 		});
 		OAX6.UI.updateFOV();
+		return true;
+	},
+
+	/**
+	 * Remembers where the player came out of the stairs, so the party can follow
+	 */
+	setPlayerArrival(x, y, z) {
+		this.playerArrival = { x, y, z, _c: circular.setSafe() };
+	},
+
+	/**
+	 * @returns the position where the player entered its current floor, if it's still close enough to follow
+	 */
+	getPlayerArrival() {
+		const MAX_DISTANCE = 12; // Mobs can't find a path to the player from too far, see findNearPath
+		const { player } = OAX6.UI;
+		const arrival = this.playerArrival;
+		if (!arrival || arrival.z !== player.z ||
+			Math.max(Math.abs(arrival.x - player.x), Math.abs(arrival.y - player.y)) > MAX_DISTANCE) {
+			return undefined;
+		}
+		return arrival;
+	},
+
+	/**
+	 * Takes a party member to the player's side, for when it can't follow through the stairs
+	 *
+	 * @returns false if there's no room around the player
+	 */
+	bringToPlayer(mob) {
+		const { x, y, z } = OAX6.UI.player;
+		const [position] = this._getFreePositionsAround(x, y, z, [mob]);
+		if (!position) {
+			return false;
+		}
+		mob.teleportTo(position.x, position.y, z);
 		return true;
 	},
 
