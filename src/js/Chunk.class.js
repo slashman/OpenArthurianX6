@@ -65,9 +65,6 @@ Chunk.prototype = {
 		}
 		this.items.push(item);
 	},
-	returnItem (item) {
-		this.items.push(item);
-	},
 	addDoor: function(door, x, y, z) {
 		door.chunkX = x;
 		door.chunkY = y;

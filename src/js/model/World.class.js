@@ -387,8 +387,7 @@ World.prototype = {
 		return chunk.addItem(item, chunkInX, chunkInY, z);
 	},
 	returnItem: function (item) {
-		OAX6.UI.addItemSprite(item, item.x, item.y, item.z);
-		this._getFromChunk(item.x, item.y, item.z, 'returnItem');
+		this.addItem(item, item.x, item.y, item.z);
 	},
 	canMoveFrom: function(x, y, z, dx, dy) {
 		if (!this.isValidCoordinate(x + dx, y + dy)) {
