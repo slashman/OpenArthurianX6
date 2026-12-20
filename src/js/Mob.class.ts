@@ -54,6 +54,7 @@ class Mob {
 	private executingAction: boolean = false;
 
 	// Activation logic
+	private isActive: boolean = false; // Is the mob acting on its own? See keepActing
 	private deactivateNext: boolean = false;
 	private deactivatedDuringDialog: boolean = false;
 
@@ -460,26 +461,22 @@ class Mob {
 		}
 	}
 	private deactivate(): void {
-		this.deactivateNext = true;
+		// It stops after the current action. If it isn't active there's nothing to stop
+		this.deactivateNext = this.isActive;
 	}
-	private activate() {
-		if (this.dead){
-			return;
+	private activate(): void {
+		this.deactivateNext = false;
+		if (this.isActive) {
+			return; // Or else it'd act twice at the same time
 		}
-		if (this.deactivateNext) {
-			this.deactivateNext = false;
-			return;
-		}
-		if (this.isTalking || PlayerStateMachine.state === PlayerStateMachine.COMBAT) {
-			//TODO: May be check state === DIALOG instead of this.isTalking?
-			this.deactivatedDuringDialog = true;
-			return;
-		}
-		if (PlayerStateMachine.state === PlayerStateMachine.COMBAT_SYNC){
-			PlayerStateMachine.checkCombatReady();
-			return;
-		}
-		if (OAX6.UI.activeMob == this) {
+		this.isActive = true;
+		this.keepActing();
+	}
+	/*
+	 * Acts over and over, until there's a reason to stop
+	 */
+	private keepActing(): void {
+		if (this.stopIfNeeded()) {
 			return;
 		}
 		this.executingAction = true;
@@ -503,7 +500,33 @@ class Mob {
 				return Timer.delay(Random.num(500, 3000));
 			}
 			//return Timer.delay(Random.num(500, 3000));
-		}).then(()=>{this.activate();});
+		}).then(()=>{this.keepActing();});
+	}
+	/*
+	 * Stops acting if there's a reason to, and does what each reason requires
+	 *
+	 * Returns true if the mob stopped
+	 */
+	private stopIfNeeded(): boolean {
+		const isInDialogOrCombat = this.isTalking || PlayerStateMachine.state === PlayerStateMachine.COMBAT;
+		const isCombatStarting = PlayerStateMachine.state === PlayerStateMachine.COMBAT_SYNC;
+		const isControlledByPlayer = OAX6.UI.activeMob === this;
+		if (!this.dead && !this.deactivateNext && !isInDialogOrCombat && !isCombatStarting && !isControlledByPlayer) {
+			return false;
+		}
+		this.isActive = false;
+		if (this.dead) {
+			return true;
+		}
+		if (this.deactivateNext) {
+			this.deactivateNext = false;
+		} else if (isInDialogOrCombat) {
+			//TODO: May be check state === DIALOG instead of this.isTalking?
+			this.deactivatedDuringDialog = true;
+		} else if (isCombatStarting) {
+			PlayerStateMachine.checkCombatReady();
+		}
+		return true;
 	}
 	private lookAt(dx: number, dy: number): void {
 		var dir = OAX6.UI.selectDir(dx, dy);
@@ -1173,7 +1196,8 @@ circular.registerClass('Mob', Mob, {
 	transients: {
 		sprite: true,
 		definition: true,
-		npcDefinition: true
+		npcDefinition: true,
+		isActive: true // Nobody is acting when a game is loaded
 	},
 	reviver(mob: Mob, data: any) {
 		mob.definition = OAX6.MobFactory.getDefinition(mob.defid);
