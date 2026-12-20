@@ -606,6 +606,7 @@ const PlayerStateMachine = {
                 case PlayerStateMachine.COMBAT:
                     // End combat if no enemies nearby
                     if (!this.tryToEndCombat(true)) {
+                        this.actionEnabled = false; // Until a party member gets its turn
                         this.player.world.actNext(); // TODO: Change for this.currentWorld
                     }
                     break;
