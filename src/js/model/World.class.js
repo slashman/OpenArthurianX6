@@ -452,13 +452,11 @@ World.prototype = {
 			return false;
 		}
 		const player = OAX6.UI.player;
-		const travellers = [player].concat(player.party.filter(m => !m.dead));
-		const positions = this._getFreePositionsAround(worldX, worldY, z, travellers);
-		travellers.forEach((mob, i) => {
-			// If there's not enough room, share the spot with the player
-			const position = positions[i] || positions[0] || { x: worldX, y: worldY };
-			mob.teleportTo(position.x, position.y, z);
-		});
+		const [position = { x: worldX, y: worldY }] = this._getFreePositionsAround(worldX, worldY, z, [player]);
+		player.teleportTo(position.x, position.y, z);
+		// The rest of the party comes out of the same spot after the player, one by one, see Mob.followToPlayerFloor
+		this.setPlayerArrival(position.x, position.y, z);
+		player.party.filter(m => !m.dead).forEach(m => { m.followingThroughPassage = true; });
 		OAX6.UI.updateFOV();
 		return true;
 	},

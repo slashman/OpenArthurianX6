@@ -56,6 +56,7 @@ class Mob {
 	// Activation logic
 	private isActive: boolean = false; // Is the mob acting on its own? See keepActing
 	private deactivateNext: boolean = false;
+	public followingThroughPassage: boolean = false; // Is it still to come out of the passage the player went through? See World.teleportParty
 	private deactivatedDuringDialog: boolean = false;
 
 	currentMobInventoryWindow: any; // MobInventory.class.js
@@ -134,7 +135,7 @@ class Mob {
 			if (this.x === player.x && this.y === player.y && this.z === player.z){
 				//TODO: Move to an open space?
 				subIntent = 'waitCommand';
-			} else if (this.z != player.z){
+			} else if (this.z != player.z || this.followingThroughPassage){
 				if (PlayerStateMachine.state === PlayerStateMachine.WORLD) {
 					return this.followToPlayerFloor();
 				}
@@ -340,18 +341,30 @@ class Mob {
 		}
 	}
 	/*
-	 * Comes out of the stairs the player used, once nobody is standing on them
+	 * Comes out of the stairs or passage the player used, once nobody is standing on them
 	 */
 	private async followToPlayerFloor(): Promise<void> {
 		const stairs = this.world.getPlayerArrival();
 		const occupant = stairs && this.world.getMobAt(stairs.x, stairs.y, stairs.z);
-		if (stairs && !occupant) {
-			this.teleportTo(stairs.x, stairs.y, stairs.z);
-		} else if (!occupant || !occupant.isPartyMember()) {
-			// Can't come from the stairs, don't get left behind
-			this.world.bringToPlayer(this);
+		if (!occupant || !occupant.isPartyMember()) {
+			this.catchUpWithPlayer();
 		}
 		return Timer.delay(100);
+	}
+	/*
+	 * Comes out of the stairs or passage the player used, or else appears next to the player so it isn't left behind
+	 *
+	 * Returns false if there was no room for it
+	 */
+	private catchUpWithPlayer(): boolean {
+		const stairs = this.world.getPlayerArrival();
+		if (stairs && !this.world.getMobAt(stairs.x, stairs.y, stairs.z)) {
+			this.teleportTo(stairs.x, stairs.y, stairs.z);
+		} else if (!this.world.bringToPlayer(this)) {
+			return false;
+		}
+		this.followingThroughPassage = false;
+		return true;
 	}
 	private async bumpTowards(targetMob: Mob): Promise<void> {
 		const nextStep = this.world.findNearPath(this, targetMob, this.z, this.alignment, true);
