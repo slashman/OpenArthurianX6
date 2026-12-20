@@ -962,7 +962,9 @@ const PlayerStateMachine = {
         }
         OAX6.UI.showMessage("Solo Mode activated for " + OAX6.UI.activeMob.getDescription());
         OAX6.UI.updateFOV();
-        return Promise.resolve();
+        // It might be in the middle of a step, can't be controlled until it's over
+        this.actionEnabled = false;
+        return OAX6.UI.waitForTween(OAX6.UI.activeMob.sprite);
     },
     activatePartyMode() {
         this.soloMode = false;

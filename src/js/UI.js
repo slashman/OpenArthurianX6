@@ -276,6 +276,15 @@ const UI = {
 		});
 	},
 	/**
+	 * Waits until the sprite is still, including tweens started right after another one, such as when climbing stairs
+	 */
+	waitForTween: async function(sprite){
+		while (sprite.currentTween) {
+			await new Promise(resolve => sprite.currentTween.onComplete.addOnce(resolve));
+			await Timer.next();
+		}
+	},
+	/**
 	 * Cuts short the tween started by executeTween, resolving its promise so whoever awaits it can continue
 	 */
 	finishTween: function(sprite){
