@@ -483,11 +483,19 @@ class Mob {
 			return;
 		}
 		this.executingAction = true;
-		this.act().then(()=>{
+		let failed = false;
+		this.act().catch(error => {
+			// Keep the mob going, or else it'd be stuck and combat would never start waiting for it
+			console.error(`${this.getDescription()} failed to act`, error);
+			failed = true;
+		}).then(()=>{
 			this.executingAction = false;
 			if (PlayerStateMachine.state === PlayerStateMachine.COMBAT_SYNC){
 				PlayerStateMachine.checkCombatReady();
 			} 
+			if (failed) {
+				return Timer.delay(1000);
+			}
 			if (this.isHostileMob() || this.isPartyMember() || this.intent === 'seekPlayer' || this.scheduleNextActivity){
 				// Reactivate immediately
 				return Timer.next();

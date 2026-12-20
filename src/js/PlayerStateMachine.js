@@ -577,6 +577,10 @@ const PlayerStateMachine = {
             }
 
             return this.checkMovement();
+        }).catch(error => {
+            // Count it as an action, so the player gets control back or the combat continues
+            console.error('Player action failed', error);
+            return Timer.delay(500); // Don't retry on every frame if the key is held
         }).then((acted)=>{ 
             if (acted === false){
                 return;

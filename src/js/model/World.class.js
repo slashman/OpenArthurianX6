@@ -136,10 +136,15 @@ World.prototype = {
 			.then(()=>{
 				OAX6.UI.hideMarker();
 			});
-			// Follow the fight to other floors, with a pause so it's clear where the action happens
-			const viewChanged = nextActor.getNearbyTarget() && OAX6.UI.showFight(nextActor);
-			(viewChanged ? Timer.delay(250) : Promise.resolve())
+			Promise.resolve()
+			.then(()=>{
+				// Follow the fight to other floors, with a pause so it's clear where the action happens
+				const viewChanged = nextActor.getNearbyTarget() && OAX6.UI.showFight(nextActor);
+				return viewChanged ? Timer.delay(250) : undefined;
+			})
 			.then(()=>nextActor.act())
+			// A failure only costs the mob its turn, the combat must go on
+			.catch(error => console.error(`${nextActor.getDescription()} failed to act`, error))
 			.then(()=>{
 				if (OAX6.UI.activeMob !== nextActor){
 					OAX6.UI.hideMarker();
