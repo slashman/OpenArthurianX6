@@ -23,6 +23,8 @@ const PlayerStateMachine = {
 
     state: 0,
     actionEnabled: false,
+    executingAction: false, // Is an action of the player in progress? (i.e. walking a step)
+    combatWaitingForPlayer: false, // Combat will start as soon as the action in progress is over
 
     init: function(game) {
         this.game = game;
@@ -533,6 +535,10 @@ const PlayerStateMachine = {
     },
 
     updateWorldAction: function() {
+        if (this.executingAction) {
+            return; // One action at a time
+        }
+        this.executingAction = true;
         Promise.resolve()
         .then(()=>{
             const keyCode = this._inkey();
@@ -582,6 +588,13 @@ const PlayerStateMachine = {
             console.error('Player action failed', error);
             return Timer.delay(500); // Don't retry on every frame if the key is held
         }).then((acted)=>{ 
+            this.executingAction = false;
+            if (this.combatWaitingForPlayer) {
+                // A combat started during this action, the turns begin now
+                this.combatWaitingForPlayer = false;
+                this.checkCombatReady();
+                return;
+            }
             if (acted === false){
                 return;
             }
@@ -691,6 +704,11 @@ const PlayerStateMachine = {
     checkCombatReady: function(){
         // Sync all enemies, make sure they are ready for TBS.
         if (this.state === PlayerStateMachine.COMBAT){
+            return;
+        }
+        if (this.executingAction) {
+            // Mobs controlled by the player don't count as active, wait for them too
+            this.combatWaitingForPlayer = true;
             return;
         }
         if (!this.player.world.isMobActive()){ // TODO: Change for this.currentWorld
