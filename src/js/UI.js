@@ -177,7 +177,8 @@ const UI = {
 		PartyStatus.update();
 	},
 	isFOVBlocked(x, y) {
-		return !this.fovMask[x - this.activeMob.x + Constants.FOV_RADIUS + 1][y - this.activeMob.y + Constants.FOV_RADIUS + 1];
+		const column = this.fovMask[x - this.activeMob.x + Constants.FOV_RADIUS + 1];
+		return !column || !column[y - this.activeMob.y + Constants.FOV_RADIUS + 1];
 	},
 	updateFOV: function() {
 		/*
@@ -567,38 +568,55 @@ const UI = {
 	this.activeMob = mob;
   },
   /**
-   * Gives the combat turn to a party member. The view stays on the player, unless the member is on another floor
+   * @returns true if a mob fits in the screen when the camera is following another one
+   */
+  fitsInView(mob, followedMob) {
+	const { width, height } = this.game.camera;
+	return mob.z === followedMob.z &&
+		Math.abs(mob.x - followedMob.x) * TILE_WIDTH <= width / 2 - TILE_WIDTH &&
+		Math.abs(mob.y - followedMob.y) * TILE_HEIGHT <= height / 2 - TILE_HEIGHT;
+  },
+  /**
+   * @returns true if the camera wasn't following the mob already
+   */
+  followMob(mob) {
+	if (this.game.camera.target === mob.sprite) {
+		return false;
+	}
+	this.game.camera.follow(mob.sprite);
+	return true;
+  },
+  /**
+   * Gives the combat turn to a party member. The camera stays on the player, unless the member would be out of view
    */
   setCombatTurn(mob) {
 	this.activeMob = mob;
-	const viewedMob = !this.player.dead && this.player.z === mob.z ? this.player : mob;
-	const viewChanged = this.game.camera.target !== viewedMob.sprite;
-	if (viewChanged) {
-		this.game.camera.follow(viewedMob.sprite);
-	}
-	// The previous member might have taken the stairs, leaving another floor on display
-	if (viewChanged || this.viewedFloor !== mob.z) {
-		this.updateFOV();
-	}
+	const isCloseToPlayer = !this.player.dead && this.fitsInView(mob, this.player);
+	this.followMob(isCloseToPlayer ? this.player : mob);
+	this.updateFOV();
   },
   /**
-   * Shows the floor where a mob is about to fight, as seen by the party members who are there
+   * Makes sure a mob who is about to fight is in view, as seen by the closest party member on its floor
    *
    * @returns true if the view had to change
    */
   showFight(mob) {
-	const witnesses = [this.player].concat(this.player.party).filter(m => !m.dead && m.z === mob.z);
-	if (!witnesses.length) {
+	const distance = m => Geo.flatDist(m.x, m.y, mob.x, mob.y);
+	const witness = [this.player].concat(this.player.party)
+		.filter(m => !m.dead && m.z === mob.z)
+		.sort((a, b) => distance(a) - distance(b))[0];
+	if (!witness) {
 		return false; // Nobody is there to see it
 	}
-	if (this.viewedFloor === mob.z && witnesses.find(m => m.sprite === this.game.camera.target)) {
+	const isCloseToPlayer = !this.player.dead && this.fitsInView(mob, this.player);
+	const floorChanged = this.viewedFloor !== mob.z;
+	const cameraMoved = this.followMob(isCloseToPlayer ? this.player : witness);
+	if (!floorChanged && !cameraMoved && !this.isFOVBlocked(mob.x, mob.y)) {
 		return false;
 	}
-	const distance = m => Geo.flatDist(m.x, m.y, mob.x, mob.y);
-	const closest = witnesses.sort((a, b) => distance(a) - distance(b))[0];
-	this.setActiveMob(witnesses.includes(this.player) ? this.player : closest);
+	this.activeMob = witness;
 	this.updateFOV();
-	return true;
+	return floorChanged || cameraMoved || !this.isFOVBlocked(mob.x, mob.y);
   },
   getActiveMobIndex() {
   	if (this.activeMob == this.player) {
