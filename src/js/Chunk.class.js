@@ -95,7 +95,9 @@ Chunk.prototype = {
 		OAX6.UI.removeItemSprite(item);
 	},
 	getItemAt: function(x, y, z) {
-		for (var i=0,item; item=this.items[i]; i++) {
+		// The latest item is the one drawn on top
+		for (let i = this.items.length - 1; i >= 0; i--) {
+			const item = this.items[i];
 			if (item.chunkX == x && item.chunkY == y && item.chunkZ == z) {
 				return item;
 			}

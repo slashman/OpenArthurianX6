@@ -106,19 +106,28 @@
 		"damage": 3,
 		"defense": 0,
 		"speed": 3,
-		"corpse": "bones"
+		"corpse": "bones",
+		"loot": [
+			{ "itemId": "ironBolt", "quantity": [2, 6], "chance": 50 },
+			{ "itemId": "yellowPotion", "chance": 20 }
+		]
 	},
 	{
 		"id": "hostileSkeleton",
 		"appearance": "skeleton",
 		"name": "Skeleton",
 		"hp": 20,
-		"damage": 3,
+		"damage": 1,
 		"defense": 0,
 		"speed": 3,
 		"corpse": "bones",
 		"intent": "wander",
-		"alignment": "enemy"
+		"alignment": "enemy",
+		"weapon": "maingauche",
+		"loot": [
+			{ "itemId": "ironBolt", "quantity": [2, 6], "chance": 50 },
+			{ "itemId": "yellowPotion", "chance": 20 }
+		]
 	},
 	{
 		"id": "swordSoldier",

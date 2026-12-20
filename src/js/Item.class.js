@@ -107,8 +107,8 @@ Item.prototype = {
     if (this.container.currentContainerWindow) {
       this.container.currentContainerWindow.refresh();
     }
-    if (this.currentMobInventoryWindow) {
-      this.currentMobInventoryWindow.refresh();
+    if (this.container.currentMobInventoryWindow) {
+      this.container.currentMobInventoryWindow.refresh();
 		}
   },
   switchItemDefinition(id) {

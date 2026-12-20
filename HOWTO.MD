@@ -58,6 +58,10 @@ Scenario Data
 =============
 Set your scenario data in `scenarios/wod6/scenario.json`
 
+config
+
+- monstersDropEquipment: `true` if dead mobs leave everything they carried along with their `loot`, `false` for only the `loot`. Party members always leave what they carried
+
 startingState
 
 - minuteOfDay: Determines the stating time
@@ -108,7 +112,11 @@ Defined in `scenarios/wod6/mobTypes.json`
 - damage
 - defense
 - speed: Determines the order in the queue for combat mode
-- corpse: References Items.json, item placed on the floor when the mob dies
+- corpse: References Items.json, item placed on the floor when the mob dies. Its loot goes inside if the item has type `container`, or else it lands around it
+- loot: List of extra items the mob may leave when it dies, optional
+  - itemId: References Items.json
+  - quantity: A number, or `[minimum, maximum]`. 1 by default
+  - chance: Percentage, 100 by default
 - intent: 'seekPlayer', 'waitCommand', 'wander', 'combat'
 
 NPCs - Basic Data

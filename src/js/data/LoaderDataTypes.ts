@@ -21,6 +21,12 @@ export type AppearanceRecord = {
 	mobs?: AppearanceMob[];
 }
 
+export type LootRecord = {
+	itemId: string;
+	quantity?: number | [number, number]; // Fixed, or between a minimum and a maximum
+	chance?: number; // Percentage
+}
+
 export type MobTypeRecord = {
 	id: string;
 	appearance: string;
@@ -42,6 +48,7 @@ export type MobTypeRecord = {
 		itemId: string;
 		quantity: number;
 	}[];
+	loot?: LootRecord[];
 }
 
 export type ItemRecord = {

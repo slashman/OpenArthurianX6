@@ -7,7 +7,7 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 ## Essential for a small complete game
 
 - [x] **Items in dialogs:** NPCs can give items, take them, and check what the party carries.
-- [ ] **Loot:** dead mobs should drop what they carry. They currently leave only their corpse item.
+- [x] **Loot:** dead mobs leave a body with what they carried and random extras inside.
 - [ ] **Healing and rest:** add camping or sleeping for the party. Potions are the only healing so far.
 - [ ] **Game over and endings:** offer to reload or return to the title when the party dies, instead of only showing "GAME OVER!". Add a victory ending.
 - [x] **Companions on stairs:** the party follows the player between floors.

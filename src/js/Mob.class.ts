@@ -4,11 +4,11 @@ import Bus from "./Bus";
 import Random from './Random';
 import Timer from './Timer';
 import PlayerStateMachine from './PlayerStateMachine';
-import ItemFactory from './ItemFactory';
 import Geo from './Geo';
 import MessageBox from './MessageBox';
 import PartyStatus from './ui/PartyStatus';
 import Constants from './Constants';
+import Loot from './Loot';
 
 /**
  * Represents a being living inside a world
@@ -22,14 +22,14 @@ class Mob {
 	npcDefid: string = "";
 	npcDefinition: any; // Access granted to circular
 	
-	private world: any; // World.ts
-	private x: number;
-	private y: number;
-	private z: number;
+	world: any; // World.ts
+	x: number;
+	y: number;
+	z: number;
 	private isTalking: boolean;
 	private canStartDialog: boolean;
 	private speed: any; // Stat.ts
-	private party: Mob[];
+	party: Mob[];
 	private bodySlots: any; // Map<string, any> | undefined; // Item.ts (map)
 	private flags: any; // Map<string, boolean>;
 	private combatTurns: number;
@@ -39,7 +39,7 @@ class Mob {
 	private isAsleep: boolean = false;
 	private isPanicked: boolean = false;
 	private hasBeenAttacked: boolean = false;
-	private dead: boolean = false;
+	dead: boolean = false;
 	private intent: string | undefined;
 	private scheduleNextActivity: any;
 	private lastScheduledActivityId: string | undefined;
@@ -58,7 +58,7 @@ class Mob {
 	private deactivateNext: boolean = false;
 	private deactivatedDuringDialog: boolean = false;
 
-	private currentMobInventoryWindow: any;
+	currentMobInventoryWindow: any; // MobInventory.class.js
 
 	constructor (world: any, x: number, y: number, z: number){
 		this.sprite = null;
@@ -440,7 +440,7 @@ class Mob {
 	private isHostileMob(): boolean{
 		return this.alignment === Constants.Alignments.ENEMY;
 	}
-	private isPartyMember(): boolean{
+	isPartyMember(): boolean{
 		return this == OAX6.UI.player || OAX6.UI.player.party.indexOf(this) !== -1;
 	}
 	private getNearbyTarget(): Mob | false {
@@ -598,7 +598,7 @@ class Mob {
 		this.relocate(x, y);
 		OAX6.UI.floorLayers[z].mobsLayer.add(this.sprite);
 	}
-	private addItem(item: any): boolean {
+	addItem(item: any): boolean {
 		const backpack = this.getBackpack();
 		if (!this.getItemAtSlot("rightHand")) {
 			this.setItemAtSlot("rightHand", item);
@@ -983,10 +983,7 @@ class Mob {
 			this.dead = true;
 			this.sprite.destroy();
 			this.world.removeMob(this);
-			if (this.definition.corpse){
-				const corpse = ItemFactory.createItem({ itemId: this.definition.corpse });
-				this.world.addItem(corpse, this.x, this.y, this.z);
-			}
+			Loot.drop(this);
 			if (this.isPartyMember()){
 				this.checkForGameOver();
 				if (this != OAX6.UI.player) {
@@ -1087,6 +1084,24 @@ class Mob {
 		}
 		delete this.bodySlots[slotId];
 	}
+	/**
+	 * @returns everything the mob has in its hands or is wearing, not including what's inside containers
+	 */
+	getEquippedItems(): any[] {
+		return Object.keys(this.bodySlots)
+			.filter(slotId => slotId !== '_c' && this.bodySlots[slotId])
+			.map(slotId => this.bodySlots[slotId]);
+	}
+	/**
+	 * Takes away everything the mob has in its hands or is wearing. Containers keep what they have inside
+	 *
+	 * @returns the removed items
+	 */
+	removeAllItems(): any[] {
+		const items = this.getEquippedItems();
+		items.forEach(item => this.removeItem(item));
+		return items;
+	}
 	private getWeapon(): any {
 		return this.getItemAtSlot('rightHand');
 	}
@@ -1148,7 +1163,7 @@ class Mob {
 		this.world.addItem(item, position.x, position.y, this.z);
 		return true;
 	}
-	private removeItem(item: any): void {
+	removeItem(item: any): void {
 		if (item.currentSlotId) {
 			this.removeItemAtSlot(item.currentSlotId);
 			if (this.currentMobInventoryWindow) {

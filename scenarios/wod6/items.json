@@ -77,30 +77,35 @@
 	},
 	{
 		"id": "demonCorpse",
+		"type": "container",
 		"appearance": "demonCorpse",
 		"name": "Demon Body",
 		"capacity": 10
 	},
 	{
 		"id": "manCorpse",
+		"type": "container",
 		"appearance": "manCorpse",
 		"name": "Man Body",
 		"capacity": 10
 	},
 	{
 		"id": "ratCorpse",
+		"type": "container",
 		"appearance": "ratCorpse",
 		"name": "Rat Body",
 		"capacity": 5
 	},
 	{
 		"id": "cowCorpse",
+		"type": "container",
 		"appearance": "cowCorpse",
 		"name": "Cow Body",
 		"capacity": 10
 	},
 	{
 		"id": "bones",
+		"type": "container",
 		"appearance": "bones",
 		"name": "Bones"
 	},
