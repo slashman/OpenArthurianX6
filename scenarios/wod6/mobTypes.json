@@ -109,6 +109,18 @@
 		"corpse": "bones"
 	},
 	{
+		"id": "hostileSkeleton",
+		"appearance": "skeleton",
+		"name": "Skeleton",
+		"hp": 20,
+		"damage": 3,
+		"defense": 0,
+		"speed": 3,
+		"corpse": "bones",
+		"intent": "wander",
+		"alignment": "enemy"
+	},
+	{
 		"id": "swordSoldier",
 		"appearance": "soldier",
 		"name": "Soldier",

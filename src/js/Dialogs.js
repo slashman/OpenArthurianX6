@@ -1,4 +1,6 @@
 const Bus = require('./Bus');
+const ItemFactory = require('./ItemFactory');
+const PartyItems = require('./PartyItems').default;
 const Timer = require('./Timer');
 const PlayerStateMachine = require('./PlayerStateMachine');
 
@@ -131,6 +133,9 @@ module.exports = {
 				const joinedCheck = v.condition.joined;
 				const joined = this.player.isMobOnParty(this.currentMob);
 				return joined == joinedCheck;
+			} else if (v.condition.item) {
+				const { item, quantity = 1, carried = true } = v.condition;
+				return (PartyItems.count(this.player, item) >= quantity) === carried;
 			} else {
 				return false;
 			}
@@ -162,6 +167,11 @@ module.exports = {
 	showNextDialogPiece(){
 		PlayerStateMachine.clearInputDialogCallback();
 		let msg = this.messageQueue.pop();
+		if (msg.type === 'takeItem') {
+			msg = this.takeItem(msg);
+		} else if (msg.type === 'giveItem') {
+			msg = this.giveItem(msg);
+		}
 		if (typeof msg === 'object'){
 			if (!msg.type) {
 				msg.type = 'event';
@@ -225,6 +235,36 @@ module.exports = {
 			dialogLine.text = line;
 			this.tintWords(dialogLine, keywords, 0xffff00);
 		});
+	},
+	describeItem({ itemId, quantity = 1 }) {
+		const { name } = ItemFactory.getDefinition(itemId);
+		return quantity > 1 ? `${name} (${quantity})` : name;
+	},
+	/**
+	 * @returns the event to show
+	 */
+	takeItem(piece) {
+		const description = this.describeItem(piece);
+		if (!PartyItems.take(this.player, piece.itemId, piece.quantity)) {
+			// The variant should have a condition to prevent this
+			console.error(`Dialog can't take ${description}, the party doesn't have it`);
+			return { type: 'event', text: `You don't have: ${description}.` };
+		}
+		return { type: 'event', text: piece.text || `You hand over: ${description}.` };
+	},
+	/**
+	 * @returns the event to show
+	 */
+	giveItem(piece) {
+		const description = this.describeItem(piece);
+		const owner = PartyItems.give(this.player, ItemFactory.createItem(piece));
+		let text = piece.text || `You receive: ${description}.`;
+		if (!owner) {
+			text += ' Nobody can carry it, so it is left on the ground.';
+		} else if (owner !== this.player) {
+			text += ` ${owner.name} carries it for you.`;
+		}
+		return { type: 'event', text };
 	},
 	blinkingCursor: function() {
 		if (this.blinkOut) {

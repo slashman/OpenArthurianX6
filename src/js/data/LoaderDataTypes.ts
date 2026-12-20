@@ -95,6 +95,9 @@ export type DialogCondition = {
 	flag?: string;
 	value?: any;
 	joined?: boolean;
+	item?: string;
+	quantity?: number;
+	carried?: boolean;
 }
 
 export type DialogRecord = {
@@ -113,6 +116,8 @@ export type ActionRecord = {
 	value?: any;
 	flagName?: string;
 	name?: string;
+	itemId?: string;
+	quantity?: number;
 }
 
 export type TriggerRecord = {

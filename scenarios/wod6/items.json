@@ -173,6 +173,30 @@
 		"spendable": true
 	},
 	{
+		"id": "ioloLute",
+		"appearance": "lute",
+		"description": "An old lute, with Iolo's name carved on its neck.",
+		"name": "Iolo's Lute",
+		"effect": {
+			"type": "playMusic",
+			"audioAssetKey": "notes-lute",
+			"offset": 0,
+			"timingType": "manual",
+			"fragments": [
+				0,
+				2400,
+				4807,
+				7210,
+				9613,
+				12009,
+				14414,
+				16812,
+				18872
+			]
+		},
+		"useOnSelf": true
+	},
+	{
 		"id": "lute",
 		"appearance": "lute",
 		"description": "You can play music with it.",

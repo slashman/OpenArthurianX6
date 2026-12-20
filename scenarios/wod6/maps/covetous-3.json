@@ -61,6 +61,100 @@
          "y":0
         }, 
         {
+         "draworder": "topdown",
+         "name": "Mobs",
+         "objects": [
+          {
+           "gid": 290,
+           "height": 16,
+           "id": 2,
+           "name": "Skeleton",
+           "properties": {
+            "mobId": "hostileSkeleton"
+           },
+           "propertytypes": {
+            "mobId": "string"
+           },
+           "rotation": 0,
+           "type": "Mob",
+           "visible": true,
+           "width": 16,
+           "x": 224,
+           "y": 256
+          },
+          {
+           "gid": 290,
+           "height": 16,
+           "id": 3,
+           "name": "Skeleton",
+           "properties": {
+            "mobId": "hostileSkeleton"
+           },
+           "propertytypes": {
+            "mobId": "string"
+           },
+           "rotation": 0,
+           "type": "Mob",
+           "visible": true,
+           "width": 16,
+           "x": 144,
+           "y": 144
+          },
+          {
+           "gid": 290,
+           "height": 16,
+           "id": 4,
+           "name": "Skeleton",
+           "properties": {
+            "mobId": "hostileSkeleton"
+           },
+           "propertytypes": {
+            "mobId": "string"
+           },
+           "rotation": 0,
+           "type": "Mob",
+           "visible": true,
+           "width": 16,
+           "x": 64,
+           "y": 96
+          }
+         ],
+         "opacity": 1,
+         "type": "objectgroup",
+         "visible": true,
+         "x": 0,
+         "y": 0
+        },
+        {
+         "draworder": "topdown",
+         "name": "Items",
+         "objects": [
+          {
+           "gid": 73,
+           "height": 16,
+           "id": 5,
+           "name": "Iolo's Lute",
+           "properties": {
+            "itemId": "ioloLute"
+           },
+           "propertytypes": {
+            "itemId": "string"
+           },
+           "rotation": 0,
+           "type": "Item",
+           "visible": true,
+           "width": 16,
+           "x": 48,
+           "y": 48
+          }
+         ],
+         "opacity": 1,
+         "type": "objectgroup",
+         "visible": true,
+         "x": 0,
+         "y": 0
+        },
+        {
          "draworder":"topdown",
          "name":"Objects",
          "objects":[
@@ -124,7 +218,7 @@
          "x":0,
          "y":0
         }],
- "nextobjectid":2,
+ "nextobjectid":6,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.0.2",

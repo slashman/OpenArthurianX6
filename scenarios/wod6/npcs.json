@@ -48,9 +48,65 @@
 						]
 					},
 					{
+						"condition": {
+							"flag": "ioloLuteReturned",
+							"value": false
+						},
+						"dialog": "Yes my friend? Ah, how I miss my old [lute] on days like this."
+					},
+					{
 						"dialog": "Yes my friend?"
 					}
 				]
+			},
+			{
+				"key": "lute",
+				"variants": [
+					{
+						"condition": {
+							"flag": "ioloLuteReturned"
+						},
+						"dialog": "Its strings sing again, thanks to thee!"
+					},
+					{
+						"condition": {
+							"item": "ioloLute"
+						},
+						"dialog": [
+							"By the Virtues, thou hast found it!",
+							{
+								"type": "takeItem",
+								"itemId": "ioloLute",
+								"text": "Iolo takes the lute and gently plucks its strings."
+							},
+							{
+								"type": "setFlag",
+								"flagName": "ioloLuteReturned"
+							},
+							"Please take these, they shall serve thee better than me.",
+							{
+								"type": "giveItem",
+								"itemId": "ironBolt",
+								"quantity": 10
+							},
+							{
+								"type": "giveItem",
+								"itemId": "yellowPotion",
+								"quantity": 2
+							}
+						]
+					},
+					{
+						"dialog": [
+							"I wrote my finest ballads with that lute, but a band of skeletons carried it away into [Covetous].",
+							"I would be forever grateful if thou couldst bring it back to me."
+						]
+					}
+				]
+			},
+			{
+				"key": "covetous",
+				"dialog": "A cave by the Yew road, to the west of here. Be careful, the dead do not rest in there."
 			},
 			{
 				"key": "name",

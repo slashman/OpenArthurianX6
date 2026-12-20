@@ -6,7 +6,7 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 
 ## Essential for a small complete game
 
-- [ ] **Items in dialogs:** let NPCs give items, take items, and check what the player carries. Dialogs can currently only set flags, change party membership, end the conversation or turn the NPC hostile. Needed for fetch quests, rewards and shops.
+- [x] **Items in dialogs:** NPCs can give items, take them, and check what the party carries.
 - [ ] **Loot:** dead mobs should drop what they carry. They currently leave only their corpse item.
 - [ ] **Healing and rest:** add camping or sleeping for the party. Potions are the only healing so far.
 - [ ] **Game over and endings:** offer to reload or return to the title when the party dies, instead of only showing "GAME OVER!". Add a victory ending.

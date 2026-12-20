@@ -138,6 +138,11 @@ Each dialog fragment can have either
 
 A dialog variant contains a condition with a flag name and value, and a list of dialog pieces. If the condition is met the conversation will follow these dialog pieces.
 
+Instead of a flag, the condition can be one of these:
+
+- `{ "joined": true }` checks if the NPC is in the party.
+- `{ "item": "goldKey", "quantity": 2 }` checks if the player and its party carry enough of an item, also inside their containers. The quantity is 1 by default. Add `"carried": false` to check that they don't.
+
 A dialog piece can be either
 
 - A string of text
@@ -147,6 +152,8 @@ A dialog piece can be either
   - "endConversation" finishes the current conversation
   - "joinParty" makes the NPC join the party
   - "setFlag" sets a global flag to a given value
+  - "giveItem" gives an item to the player: `itemId`, `quantity` (1 by default) and `text`, which describes what happens (optional). If the player can't carry it, a companion does, or else it's left on the ground.
+  - "takeItem" takes an item from the party, it has the same attributes. Use it in a variant with an "item" condition, so they have what is taken.
   
 There is a special dialog fragment marked as "unknown" which is used when the keyword input by the player doesn't match any dialog fragment or variant.
 
