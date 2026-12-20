@@ -17,8 +17,10 @@ Inventory.prototype = {
                 if (existingItem.quantity + item.quantity <= existingItem.def.stackLimit) {
                     existingItem.quantity += item.quantity;
                 } else {
-                    item.quantity = (existingItem.quantity + item.quantity) % existingItem.def.stackLimit;
-                    existingItem.quantity = existingItem.def.stackLimit;
+                    // Fill the existing stack, the rest goes into a new one
+                    const moved = Math.max(0, existingItem.def.stackLimit - existingItem.quantity);
+                    existingItem.quantity += moved;
+                    item.quantity -= moved;
                     this.items.push(item);
                 }
             } else {
