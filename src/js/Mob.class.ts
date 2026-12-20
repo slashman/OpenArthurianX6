@@ -567,6 +567,10 @@ class Mob {
 			this.reportAction("Move - Blocked");
 			return Timer.delay(500);
 		}
+		if (this.sprite.x !== this.x * 16 || this.sprite.y !== this.y * 16) {
+			// The step below hides it by walking to the exact tile, so make some noise
+			console.error(`${this.getDescription()} started a step off the grid, is it acting twice?`);
+		}
 		// Position changes before the tween to "reserve" the spot
 		this.x += dx;
 		this.y += dy;
@@ -577,7 +581,8 @@ class Mob {
 		this.sprite.animations.play('walk_'+dir, OAX6.UI.WALK_FRAME_RATE);
 		this.reportAction("Move");
 
-		return OAX6.UI.executeTween(this.sprite, {x: this.sprite.x + dx*16, y: this.sprite.y + dy*16}, OAX6.UI.WALK_DELAY);
+		// Walk to the exact tile, so the sprite gets back on the grid no matter where it was
+		return OAX6.UI.executeTween(this.sprite, {x: this.x * 16, y: this.y * 16}, OAX6.UI.WALK_DELAY);
 	}
 	
 	/*
