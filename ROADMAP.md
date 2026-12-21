@@ -8,9 +8,9 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 
 - [x] **Items in dialogs:** NPCs can give items, take them, and check what the party carries.
 - [x] **Loot:** dead mobs leave a body with what they carried and random extras inside.
-- [ ] **Healing and rest:** add camping or sleeping for the party. Potions are the only healing so far.
-- [X] **Game over:** the player's death ends the game, and dismissing the message goes back to the title screen.
-- [ ] **Victory:** Add a victory ending.
+- [x] **Healing and rest:** add camping or sleeping for the party. Potions are the only healing so far.
+- [x] **Game over:** the player's death ends the game, and dismissing the message goes back to the title screen.
+- [x] **Victory:** Add a victory ending.
 - [x] **Companions on stairs:** the party follows the player between floors.
 
 ## Needed for a longer RPG

@@ -814,6 +814,9 @@ class Mob {
 				OAX6.UI.showMessage('Use - You turn ' + (item.isLit ? 'on' : 'off') + ' the ' + item.def.name + '.');
 				used = true;
 				break;
+			case 'endGame':
+				OAX6.UI.showVictory(itemEffect.scene);
+				break;
 		}
 		if (used) {
 			if (item.def.spendable) {
