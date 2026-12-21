@@ -234,6 +234,7 @@ World.prototype = {
 		const toX = to.x - from.x + range;
 		const toY = to.y - from.y + range;
 		const grid = new PF.Grid(spred, spred);
+		const isParty = !!from.isPartyMember && from.isPartyMember();
 		for (let x = 0; x < spred; x++) {
 			for (let y = 0; y < spred; y++) {
 				const worldX = from.x - range + x;
@@ -245,7 +246,9 @@ World.prototype = {
 				grid.setWalkableAt(x, y, !solid && !isPassage);
 				if (!solid && removeAlignment) {
 					const mob = this.getMobAt(worldX, worldY, z);
-					if (mob && mob.alignment == removeAlignment)
+					// Companions on the move will be out of the way soon, or else the ones behind would stop
+					const isMovingCompanion = !!mob && isParty && mob.isPartyMember() && !!mob.sprite.currentTween;
+					if (mob && mob.alignment == removeAlignment && !isMovingCompanion)
 						grid.setWalkableAt(x, y, false);
 				}
 			}

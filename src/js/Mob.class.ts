@@ -367,9 +367,15 @@ class Mob {
 		return true;
 	}
 	private async bumpTowards(targetMob: Mob): Promise<void> {
-		const nextStep = this.world.findNearPath(this, targetMob, this.z, this.alignment, true);
-		let dx = nextStep.dx;
-		let dy = nextStep.dy;
+		let { dx, dy } = this.world.findNearPath(this, targetMob, this.z, this.alignment, true);
+		if (dx === 0 && dy === 0 && this.isPartyMember()) {
+			// No way through, probably other companions are blocking it: get as close as possible
+			// along the way there would be if nobody was in it, and wait if somebody is on the next step
+			({ dx, dy } = this.world.findNearPath(this, targetMob, this.z, undefined, true));
+			if (this.world.getMobAt(this.x + dx, this.y + dy, this.z)) {
+				return Timer.delay(1000);
+			}
+		}
 		return this.bumpOnDirection(dx, dy);
 	}
 	private async bumpOnDirection(dx: number, dy: number): Promise<void> {
