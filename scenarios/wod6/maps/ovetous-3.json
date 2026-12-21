@@ -133,9 +133,9 @@
            "gid": 73,
            "height": 16,
            "id": 5,
-           "name": "Iolo's Lute",
+           "name": "Oolo's Lute",
            "properties": {
-            "itemId": "ioloLute"
+            "itemId": "ooloLute"
            },
            "propertytypes": {
             "itemId": "string"
@@ -168,7 +168,7 @@
                      "appearanceId":"stairsUp",
                      "description":"a passage to the surface",
                      "isFloor":true,
-                     "targetMap":"yewRoad",
+                     "targetMap":"oyewRoad",
                      "targetX":32,
                      "targetY":38
                     },

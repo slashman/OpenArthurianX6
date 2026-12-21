@@ -50,7 +50,7 @@ To connect two places of the world (ladders, cave entrances, moongates), add an 
 
 The player's party comes along. Teleporters work one way, so place another one in the destination to come back.
 
-NPC triggers can do the same with the `teleportToWorld` action: `{ "type": "teleportToWorld", "value": { "map": "covetous3", "x": 12, "y": 34, "z": 0 } }`
+NPC triggers can do the same with the `teleportToWorld` action: `{ "type": "teleportToWorld", "value": { "map": "ovetous3", "x": 12, "y": 34, "z": 0 } }`
 
 Maps which shouldn't be reachable by walking, such as dungeons, must not be next to other maps in the `scenario.json` grid: leave an empty row or column between them. Places without a map are solid. Remember to increase `chunksWidth` and `chunksHeight` to fit all maps.
 
@@ -162,7 +162,7 @@ A dialog piece can be either
   - "setFlag" sets a global flag to a given value
   - "giveItem" gives an item to the player: `itemId`, `quantity` (1 by default) and `text`, which describes what happens (optional). If the player can't carry it, a companion does, or else it's left on the ground.
   - "takeItem" takes an item from the party, it has the same attributes. Use it in a variant with an "item" condition, so they have what is taken.
-  - "endGame" wins the game: it shows the scene in `scene` (optional, one of the scenario's scenes), then "THE END", and goes back to the title screen. Put it last, nothing after it is shown. NPC triggers can use it too, as an action.
+  - "endGame" wins the game: it shows the scene in `scene` (optional, one of the scenario's scenes), then "THE END", and goes back to the title screen. Put it last, nothing after it is shown. NPC triggers can use it too, as an action, and items as their effect: `"effect": { "type": "endGame", "scene": "readBook" }`, with `"useOnSelf": true` so using them doesn't ask for a direction.
   
 There is a special dialog fragment marked as "unknown" which is used when the keyword input by the player doesn't match any dialog fragment or variant.
 

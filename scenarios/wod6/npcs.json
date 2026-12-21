@@ -1,8 +1,8 @@
 [
 	{
-		"id": "avatar",
-		"name": "Avatar",
-		"type": "avatar",
+		"id": "avatus",
+		"name": "Avatus",
+		"type": "avatus",
 		"alignment": "player",
 		"armor": "chainMail",
 		"weapon": "crossbow",
@@ -15,9 +15,9 @@
 		]
 	},
 	{
-		"id": "iolo",
-		"name": "Iolo",
-		"type": "iolo",
+		"id": "oolo",
+		"name": "Oolo",
+		"type": "oolo",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
@@ -29,31 +29,31 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "firstIoloConversation",
+							"flag": "firstOoloConversation",
 							"value": false
 						},
 						"dialog": [
 							{
 								"type": "event",
-								"text": "The door jerks open to reveal the familiar form of Iolo standing framed within the doorway. Reaching out to help Shamino, Iolo turns to you with a grimace."
+								"text": "The door jerks open to reveal the familiar form of Oolo standing framed within the doorway. Reaching out to help Omino, Oolo turns to you with a grimace."
 							},
 							"My friend, thou art a sight for sore eyes!",
-							"I see that Shamino, as usual, has been unable to stay out of trouble.",
+							"I see that Omino, as usual, has been unable to stay out of trouble.",
 							{
 								"type": "event",
-								"text": "His casual remarks cannot mask his deep concern as he helps Shamino to a bed and carefully tends to his wound."
+								"text": "His casual remarks cannot mask his deep concern as he helps Omino to a bed and carefully tends to his wound."
 							},
 							{
 								"type": "event",
-								"text": "After seeing to Shamino, Iolo fills two mugs with a foaming broth and beckons you to a coarse wooden table next to the warm hearth."
+								"text": "After seeing to Omino, Oolo fills two mugs with a foaming broth and beckons you to a coarse wooden table next to the warm hearth."
 							},
 							"'Tis good to see thee after these many long years, my friend.",
-							"It seems thy [summoning] didst not go unnoticed. From the looks of Shamino's wound I'd say thou dost now know of the new regents of Virtue."
+							"It seems thy [summoning] didst not go unnoticed. From the looks of Omino's wound I'd say thou dost now know of the new regents of Virtue."
 						]
 					},
 					{
 						"condition": {
-							"flag": "ioloLuteReturned",
+							"flag": "ooloLuteReturned",
 							"value": false
 						},
 						"dialog": "Yes my friend? Ah, how I miss my old [lute] on days like this."
@@ -68,24 +68,24 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "ioloLuteReturned"
+							"flag": "ooloLuteReturned"
 						},
 						"dialog": "Its strings sing again, thanks to thee!"
 					},
 					{
 						"condition": {
-							"item": "ioloLute"
+							"item": "ooloLute"
 						},
 						"dialog": [
 							"By the Virtues, thou hast found it!",
 							{
 								"type": "takeItem",
-								"itemId": "ioloLute",
-								"text": "Iolo takes the lute and gently plucks its strings."
+								"itemId": "ooloLute",
+								"text": "Oolo takes the lute and gently plucks its strings."
 							},
 							{
 								"type": "setFlag",
-								"flagName": "ioloLuteReturned"
+								"flagName": "ooloLuteReturned"
 							},
 							"Sit with me a while, my friend. This calls for a song.",
 							{
@@ -96,15 +96,15 @@
 					},
 					{
 						"dialog": [
-							"I wrote my finest ballads with that lute, but a band of skeletons carried it away into [Covetous].",
+							"I wrote my finest ballads with that lute, but a band of skeletons carried it away into [Ovetous].",
 							"I would be forever grateful if thou couldst bring it back to me."
 						]
 					}
 				]
 			},
 			{
-				"key": "covetous",
-				"dialog": "A cave by the Yew road, to the west of here. Be careful, the dead do not rest in there."
+				"key": "ovetous",
+				"dialog": "A cave by the Ooyew road, to the west of here. Be careful, the dead do not rest in there."
 			},
 			{
 				"key": "name",
@@ -159,12 +159,12 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "firstIoloConversation",
+							"flag": "firstOoloConversation",
 							"value": false
 						},
 						"dialog": [
 							{ "type": "joinParty", "text": "Let's go!" },
-							{ "type": "setFlag", "flagName": "firstIoloConversation" },
+							{ "type": "setFlag", "flagName": "firstOoloConversation" },
 							{ "type": "endConversation" }
 						]
 					},
@@ -183,10 +183,10 @@
 		]
 	},
 	{
-		"id": "shamino",
-		"name": "Shamino",
+		"id": "omino",
+		"name": "Omino",
 		"description": "A Wise Man denied his Homeland.",
-		"type": "shamino",
+		"type": "omino",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
@@ -212,13 +212,13 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "firstShaminoConversation",
+							"flag": "firstOminoConversation",
 							"value": false
 						},
 						"dialog": [
 							{
 								"type": "event",
-								"text": "You see your friend Shamino, someone you thought you might never see again."
+								"text": "You see your friend Omino, someone you thought you might never see again."
 							},
 							"My friend!",
 							{
@@ -256,7 +256,7 @@
 						"dialog": [
 							{
 								"type": "joinParty",
-								"text": "Yes, let's go! Britannia needs you in this dark hour. [Iolo] will fill you with all the information you need about the latest happenings..."
+								"text": "Yes, let's go! Oritannia needs you in this dark hour. [Oolo] will fill you with all the information you need about the latest happenings..."
 							},
 							"Lord [British] is missing, and the whole realm is being torn apart!"
 						]
@@ -287,7 +287,7 @@
 						"condition": {
 							"joined": false
 						},
-						"dialog": "Uh? I'm not in your party... Avatar..."
+						"dialog": "Uh? I'm not in your party... Avatus..."
 					}
 				]
 			},
@@ -296,12 +296,12 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "firstShaminoConversation",
+							"flag": "firstOminoConversation",
 							"value": false
 						},
 						"dialog": [
-							{ "type": "joinParty", "text": "We will find aid at Iolo's. It is but a short walk to the west!" },
-							{ "type": "setFlag", "flagName": "firstShaminoConversation" },
+							{ "type": "joinParty", "text": "We will find aid at Oolo's. It is but a short walk to the west!" },
+							{ "type": "setFlag", "flagName": "firstOminoConversation" },
 							{ "type": "endConversation" }
 						]
 					},
@@ -332,7 +332,7 @@
 	{
 		"id": "corvus",
 		"name": "Corvus",
-		"description": "A member of the Britannian Resistance.",
+		"description": "A member of the Oritannian Resistance.",
 		"type": "corvus",
 		"alignment": "player",
 		"weapon": "crossbow",
@@ -379,7 +379,7 @@
 			},
 			{
 				"key": "job",
-				"dialog": "I seek revenge from the damn soldiers of Asteroth. They burnt my farm when I refused to pay their overpriced tribute."
+				"dialog": "I seek revenge from the damn soldiers of Otheroth. They burnt my farm when I refused to pay their overpriced tribute."
 			},
 			{
 				"key": "join",
@@ -399,10 +399,10 @@
 		]
 	},
 	{
-		"id": "calista",
-		"name": "Calista",
-		"description": "A member of the Britannian Resistance.",
-		"type": "calista",
+		"id": "olista",
+		"name": "Olista",
+		"description": "A member of the Oritannian Resistance.",
+		"type": "olista",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
@@ -444,10 +444,10 @@
 			},
 			{
 				"key": "name",
-				"dialog": "I am Calista from Yew."
+				"dialog": "I am Olista from Ooyew."
 			},
 			{
-				"key": "yew",
+				"key": "ooyew",
 				"dialog": "My fair city is now a stronghold for the oppressors."
 			},
 			{
@@ -468,17 +468,22 @@
 		]
 	},
 	{
-		"id": "dupre",
-		"name": "Dupre",
-		"type": "man2",
+		"id": "opre",
+		"name": "Opre",
+		"type": "opre",
 		"alignment": "player",
-		"weapon": "sword"
+		"weapon": "sword",
+		"dialog": [
+			{ "key": "greeting", "dialog": "Well met, Avatus!" },
+			{ "key": "bye", "dialog": "Farewell." },
+			{ "key": "unknown", "dialog": "I cannot help you with that." }
+		]
 	},
 	{
-		"id": "asteroth",
-		"name": "Asteroth",
+		"id": "otheroth",
+		"name": "Otheroth",
 		"description": "A Ghost without a Past.",
-		"type": "asteroth",
+		"type": "otheroth",
 		"alignment": "enemy",
 		"weapon": "sword",
 		"intent": "seekPlayer",
@@ -494,7 +499,7 @@
 				]
 			},
 			{
-				"id": "gotoIolo",
+				"id": "gotoOolo",
 				"type": "combatTurnsOver",
 				"value": 2,
 				"actions": [
@@ -504,7 +509,7 @@
 					},
 					{
 						"type": "cutscene",
-						"value": "gotoIolo"
+						"value": "gotoOolo"
 					},
 					{
 						"type": "vanishNearbyMobs"
@@ -521,7 +526,7 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "firstAsterothConversation",
+							"flag": "firstOtherothConversation",
 							"value": false
 						},
 						"dialog": [
@@ -529,7 +534,7 @@
 								"type": "event",
 								"text": "A group of heavily armed soldiers aproaches hastily. From within their ranks, a middle aged nobleman clad in shining armor yells"
 							},
-							"Rebels! In the name of the eight virtues, I, Asteroth, Lord of Empath Abbey, demand your immediate [surrender]!",
+							"Rebels! In the name of the eight virtues, I, Otheroth, Lord of Ompath Abbey, demand your immediate [surrender]!",
 							"Drop your weapons now and your life will be forfeit, otherwise you will meet your death by the virtues of [Justice] and [Honor]!"
 						]
 					}
@@ -540,10 +545,10 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": true
 						},
-						"dialog": "I am Asteroth, Lord of Empath Abbey and High Minister of [Welfare]."
+						"dialog": "I am Otheroth, Lord of Ompath Abbey and High Minister of [Welfare]."
 					}
 				]
 			},
@@ -552,10 +557,10 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": true
 						},
-						"dialog": "My office seeks all riches of Britannia to be distributen fairly among the population."
+						"dialog": "My office seeks all riches of Oritannia to be distributen fairly among the population."
 					}
 				]
 			},
@@ -564,25 +569,25 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": false
 						},
 						"dialog": [
 							{
 								"type": "dialogInterruption",
-								"name": "Shamino",
-								"text": "Are you out of your senses, Avatar! you are not aware of your words, we will end up dead or worse, as prisoners in a cage in Yew!"
+								"name": "Omino",
+								"text": "Are you out of your senses, Avatus! you are not aware of your words, we will end up dead or worse, as prisoners in a cage in Ooyew!"
 							},
 							{
 								"type": "event",
-								"text": "Asteroth looks puzzled for a moment."
+								"text": "Otheroth looks puzzled for a moment."
 							},
-							"Avatar? are you really the Avatar? If that is the case then our Lord [Blackthorn] will be most grateful of having your presence, please [join] us and we will escort you to his presence.",
-							{ "type": "setFlag", "flagName": "asterothKnowsAvatar" }
+							"Avatus? are you really the Avatus? If that is the case then our Lord [Blackthorn] will be most grateful of having your presence, please [join] us and we will escort you to his presence.",
+							{ "type": "setFlag", "flagName": "otherothKnowsAvatus" }
 						]
 					},
 					{
-						"dialog": "There is no need for that now, if you really are the Avatar, just drop your weapons and [join] us to Blackthorn's castle"
+						"dialog": "There is no need for that now, if you really are the Avatus, just drop your weapons and [join] us to Blackthorn's castle"
 					}
 				]
 			},
@@ -591,18 +596,18 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": true
 						},
 						"dialog": [
 							{
 								"type": "dialogInterruption",
-								"name": "Shamino",
-								"text": "I am sorry Avatar, I cannot allow this!"
+								"name": "Omino",
+								"text": "I am sorry Avatus, I cannot allow this!"
 							},
 							{
 								"type": "event",
-								"text": "In a flash, Shamino draws his sword and runs towards the soldiers."
+								"text": "In a flash, Omino draws his sword and runs towards the soldiers."
 							},
 							{ "type": "setHostile" },
 							{
@@ -617,11 +622,11 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": true
 						},
 						"dialog": [
-							"I knew it... the Avatar, the paladin of virtue, would never side with vicious rebels...",
+							"I knew it... the Avatus, the paladin of virtue, would never side with vicious rebels...",
 							"Your deceit will be punished with death!",
 							{ "type": "setHostile" },
 							{ "type": "endConversation" }
@@ -641,7 +646,7 @@
 				"variants": [
 					{
 						"condition": {
-							"flag": "asterothKnowsAvatar",
+							"flag": "otherothKnowsAvatus",
 							"value": true
 						},
 						"dialog": "There is no time to lose, [join] us and let's partake happily with our Lord, he will be delighted to see you"
@@ -665,7 +670,7 @@
 		"dialog": [
 			{
 				"key": "greeting",
-				"dialog": "Hello, Avatar! I was [expecting] you"
+				"dialog": "Hello, Avatus! I was [expecting] you"
 			},
 			{
 				"key": "name",

@@ -11,15 +11,15 @@
 		"speed": 6
 	},
 	{
-		"id": "avatar",
+		"id": "avatus",
 		"appearance": "man1",
-		"name": "Avatar",
+		"name": "Avatus",
 		"hp": 200,
 		"damage": 15,
 		"defense": 2,
 		"speed": 5,
 		"corpse": "manCorpse",
-		"portrait": "portraitAvatar"
+		"portrait": "portraitAvatus"
 	},
 	{
 		"id": "man1",
@@ -32,26 +32,36 @@
 		"corpse": "manCorpse"
 	},
 	{
-		"id": "iolo",
-		"appearance": "iolo",
-		"name": "Iolo",
+		"id": "oolo",
+		"appearance": "oolo",
+		"name": "Oolo",
 		"hp": 20,
 		"damage": 3,
 		"defense": 0,
 		"speed": 5,
 		"corpse": "manCorpse",
-		"portrait": "portraitIolo"
+		"portrait": "portraitOolo"
 	},
 	{
-		"id": "shamino",
+		"id": "omino",
 		"appearance": "man2",
-		"name": "Shamino",
+		"name": "Omino",
 		"hp": 200,
 		"damage": 3,
 		"defense": 0,
 		"speed": 5,
 		"corpse": "manCorpse",
-		"portrait": "portraitShamino"
+		"portrait": "portraitOmino"
+	},
+	{
+		"id": "opre",
+		"appearance": "man2",
+		"name": "Opre",
+		"hp": 200,
+		"damage": 3,
+		"defense": 0,
+		"speed": 5,
+		"corpse": "manCorpse"
 	},
 	{
 		"id": "corvus",
@@ -62,18 +72,18 @@
 		"defense": 0,
 		"speed": 5,
 		"corpse": "manCorpse",
-		"portrait": "portraitShamino"
+		"portrait": "portraitOmino"
 	},
 	{
-		"id": "calista",
+		"id": "olista",
 		"appearance": "soldier",
-		"name": "Calista",
+		"name": "Olista",
 		"hp": 200,
 		"damage": 3,
 		"defense": 0,
 		"speed": 5,
 		"corpse": "manCorpse",
-		"portrait": "portraitShamino"
+		"portrait": "portraitOmino"
 	},
 	{
 		"id": "rat",
@@ -161,10 +171,10 @@
 		]
 	},
 	{
-		"id": "asteroth", 
-		"appearance": "asteroth",
-		"name": "Asteroth",
-		"description": "Lord of Empath Abbey.",
+		"id": "otheroth", 
+		"appearance": "otheroth",
+		"name": "Otheroth",
+		"description": "Lord of Ompath Abbey.",
 		"hp": 500,
 		"damage": 5,
 		"defense": 20,

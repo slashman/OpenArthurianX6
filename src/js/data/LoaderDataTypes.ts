@@ -87,6 +87,7 @@ export type ItemRecord = {
 		transformTo?: string;
 		hungerRecovery?: number;
 		hpRecovery?: number;
+		scene?: string; // For endGame
 	};
 	spendable?: boolean;
 	useOnSelf?: boolean;

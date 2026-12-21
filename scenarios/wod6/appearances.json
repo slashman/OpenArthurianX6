@@ -80,7 +80,7 @@
 				"asleep": 236
 			},
 			{
-				"id": "iolo",
+				"id": "oolo",
 				"u": [275, 276, 277, 276],
 				"d": [272, 273, 274, 273],
 				"l": [281, 282, 283, 282],
@@ -96,7 +96,7 @@
 				"asleep": 252
 			},
 			{
-				"id": "asteroth",
+				"id": "otheroth",
 				"u": [259, 260, 261, 260],
 				"d": [256, 257, 258, 257],
 				"l": [265, 266, 267, 266],
@@ -175,9 +175,9 @@
 	{
 		"tileset": "portraits",
 		"items": [
-			{ "id": "portraitAvatar", "i": 0 },
-			{ "id": "portraitIolo", "i": 1 },
-			{ "id": "portraitShamino", "i": 2 }
+			{ "id": "portraitAvatus", "i": 0 },
+			{ "id": "portraitOolo", "i": 1 },
+			{ "id": "portraitOmino", "i": 2 }
 		]
 	}
 ]

@@ -44,10 +44,10 @@
                  "gid":1967,
                  "height":16,
                  "id":8,
-                 "name":"Shamino",
+                 "name":"Omino",
                  "properties":
                     {
-                     "npcId":"shamino"
+                     "npcId":"omino"
                     },
                  "propertytypes":
                     {
@@ -224,10 +224,10 @@
                  "gid":1988,
                  "height":16,
                  "id":17,
-                 "name":"Asteroth",
+                 "name":"Otheroth",
                  "properties":
                     {
-                     "npcId":"asteroth"
+                     "npcId":"otheroth"
                     },
                  "propertytypes":
                     {

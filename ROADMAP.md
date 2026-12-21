@@ -40,4 +40,4 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 
 The first four should be enough for a one-hour game with hand-placed monsters.
 
-Let a small quest drive the work and build only what it needs. One is already in place: Iolo's lute is in Covetous, guarded by skeletons, and Iolo's dialog reacts to getting it back. The cave is connected to Yew Road. Resting after that fight is a natural first use for healing and rest, and returning the lute could lead to the victory ending.
+Let a small quest drive the work and build only what it needs. One is already in place: Oolo's lute is in Ovetous, guarded by skeletons, and Oolo's dialog reacts to getting it back. The cave is connected to Ooyew Road. Resting after that fight is a natural first use for healing and rest, and returning the lute could lead to the victory ending.
