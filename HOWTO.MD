@@ -162,6 +162,7 @@ A dialog piece can be either
   - "setFlag" sets a global flag to a given value
   - "giveItem" gives an item to the player: `itemId`, `quantity` (1 by default) and `text`, which describes what happens (optional). If the player can't carry it, a companion does, or else it's left on the ground.
   - "takeItem" takes an item from the party, it has the same attributes. Use it in a variant with an "item" condition, so they have what is taken.
+  - "endGame" wins the game: it shows the scene in `scene` (optional, one of the scenario's scenes), then "THE END", and goes back to the title screen. Put it last, nothing after it is shown. NPC triggers can use it too, as an action.
   
 There is a special dialog fragment marked as "unknown" which is used when the keyword input by the player doesn't match any dialog fragment or variant.
 

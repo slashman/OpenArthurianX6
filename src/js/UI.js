@@ -581,6 +581,15 @@ const UI = {
     await this.showMessages(["GAME OVER!"]);
     OAX6.runner.returnToTitle();
   },
+  /**
+   * Ends the game won: shows a scene of the scenario if there's one, then goes back to the title screen
+   */
+  async showVictory(sceneId) {
+    if (sceneId) {
+      await this.showScene(sceneId);
+    }
+    OAX6.runner.returnToTitle();
+  },
   restoreComponentState() {
   	PartyStatus.addMob(this.player);
   	this.player.party.forEach(m => PartyStatus.addMob(m));

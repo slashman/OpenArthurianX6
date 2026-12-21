@@ -204,6 +204,12 @@ module.exports = {
 					case 'setHostile':
 						this.player.world.activateHostile();
 						break;
+					case 'endGame':
+						// Anything after it in the dialog is never shown
+						this.endDialog();
+						this.playerInput.visible = false;
+						OAX6.UI.showVictory(msg.scene);
+						return;
 				}
 				this.playerInput.visible = true;
 				if (this.messageQueue.length > 0) {

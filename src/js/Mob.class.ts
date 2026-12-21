@@ -437,6 +437,9 @@ class Mob {
 				case 'showMessage':
 					OAX6.UI.showMessage(a.value);
 					break;
+				case 'endGame':
+					await OAX6.UI.showVictory(a.scene);
+					break;
 			}
 			this.flags['trigger_' + trigger.id] = true;
 		}

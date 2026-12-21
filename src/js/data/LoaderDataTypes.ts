@@ -127,6 +127,7 @@ export type ActionRecord = {
 	name?: string;
 	itemId?: string;
 	quantity?: number;
+	scene?: string; // For endGame, shown before going back to the title screen
 }
 
 export type TriggerRecord = {
