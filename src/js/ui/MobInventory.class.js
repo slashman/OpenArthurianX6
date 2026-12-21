@@ -142,7 +142,9 @@ MobInventory.prototype.addItem = function(item, originalContainer, mousePointer)
 
     const replacementItem = this.mob.getItemAtSlot(slotId);
     if (replacementItem) {
-        if (originalContainer.isChunkContainer || replacementItem.isContainer()) {
+        // Items held lose their position, so the replaced one couldn't be put back on the floor
+        const isFromFloor = originalContainer === this.mob.world;
+        if (isFromFloor || replacementItem.isContainer()) {
             return originalContainer.returnItem(item);
         } else {
             // Swap

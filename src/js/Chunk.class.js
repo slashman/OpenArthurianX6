@@ -10,7 +10,6 @@ function Chunk(){
 	this.opaqueMasks = null;
 	this.pfGrids = [];
 	this.currentTurnCounter = 0;
-	this.isChunkContainer = true;
 	this._c = circular.register('Chunk');
 }
 
