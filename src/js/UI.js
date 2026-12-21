@@ -127,6 +127,13 @@ const UI = {
 		this.fogMask.height = this.game.height;
 		this.fogMask.alpha = 0;
 
+		// Over the fog, which changes with the hour, and under the labels so messages can be read
+		this.darkMask = this.game.add.image(0, 0, 'white', 0, this.fogLayer);
+		this.darkMask.width = this.game.width;
+		this.darkMask.height = this.game.height;
+		this.darkMask.tint = 0x000000;
+		this.darkMask.alpha = 0;
+
 		for (let x = 0; x < Constants.FOV_RADIUS * 2 + 1; x++) {
 			this.fovMask[x] = [];
 			this.fovBlocks[x] = [];
@@ -310,6 +317,12 @@ const UI = {
 			this.game.camera.onFadeComplete.addOnce(resolve);
 			this.game.camera.fadeIn(0x000000, time, true);
 		});
+	},
+	/**
+	 * Darkens the screen without hiding it, alpha 0 takes it back to normal
+	 */
+	fadeToDark: function(alpha, time){
+		return this.executeTween(this.darkMask, { alpha }, time);
 	},
 	showMessage: function(message){
 		this.tempCombatLabel.text = message;

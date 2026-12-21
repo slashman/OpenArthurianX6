@@ -8,7 +8,14 @@
     "showSkybox": false,
     "showModeLabel": false,
     "showDebugInfo": false,
-    "monstersDropEquipment": true
+    "monstersDropEquipment": true,
+    "rest": {
+      "hpPercentPerHour": 5,
+      "hpPercentPerHourWithBed": 10,
+      "hungerAffectsHealing": true,
+      "morningHour": 6,
+      "ambushDistance": 30
+    }
   },
   "startingState": {
     "_schema": {

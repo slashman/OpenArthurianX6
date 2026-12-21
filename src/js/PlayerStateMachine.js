@@ -5,6 +5,7 @@ const Random = require('./Random');
 const Storage = require('./Storage');
 const MobDescription = require('./MobDescription');
 const MusicManager = require('./manager/MusicManager.class');
+const Rest = require('./rules/Rest').default;
 
 
 const PlayerStateMachine = {
@@ -20,6 +21,7 @@ const PlayerStateMachine = {
     LOOK_BOX    : 9,
     MUSIC       : 10,
     TITLE       : 11,
+    REST_PROMPT : 12,
 
     state: 0,
     actionEnabled: false,
@@ -558,6 +560,8 @@ const PlayerStateMachine = {
                     }
                 } else if (keyCode === Phaser.KeyCode.A){
                     return this.attackCommand();
+                } else if (keyCode === Phaser.KeyCode.R) {
+                    return this.restCommand();
                 } else if (keyCode === Phaser.KeyCode.T) {
                     return this.talkCommand();
                 } else if (keyCode === Phaser.KeyCode.G){
@@ -691,6 +695,42 @@ const PlayerStateMachine = {
                 this.resetState();
             }
         }
+    },
+
+    /**
+     * Asks how many hours to rest, see updateRestPromptAction
+     */
+    restCommand() {
+        if (this.state !== PlayerStateMachine.WORLD) {
+            OAX6.UI.showMessage("Cannot rest during combat.");
+            return;
+        }
+        const reason = Rest.getReasonNotToRest(this.player);
+        if (reason) {
+            OAX6.UI.showMessage(reason);
+            return;
+        }
+        const untilMorning = Rest.canRestUntilMorning(this.player) ? ", M until morning" : "";
+        OAX6.UI.showMessage("Rest how many hours? 1-9" + untilMorning + ", ESC to cancel.");
+        this.switchState(PlayerStateMachine.REST_PROMPT);
+    },
+
+    updateRestPromptAction() {
+        const keyCode = this._inkey();
+        let hours;
+        if (keyCode >= Phaser.KeyCode.ONE && keyCode <= Phaser.KeyCode.NINE) {
+            hours = keyCode - Phaser.KeyCode.ONE + 1;
+        } else if (keyCode === Phaser.KeyCode.M && Rest.canRestUntilMorning(this.player)) {
+            hours = Rest.getHoursUntilMorning(this.player);
+        } else if (keyCode === Phaser.KeyCode.ESC) {
+            OAX6.UI.showMessage("Canceled.");
+            this.resetState();
+            return;
+        } else {
+            return;
+        }
+        this.resetState(); // Back to WORLD, Rest takes it from there
+        Rest.rest(this.player, hours);
     },
 
     startCombat: function(ensurePlayerFirst){
@@ -877,6 +917,9 @@ const PlayerStateMachine = {
                 break;
             case PlayerStateMachine.MUSIC:
                 this.updateMusicAction();
+                break;
+            case PlayerStateMachine.REST_PROMPT:
+                this.updateRestPromptAction();
                 break;
 
         }

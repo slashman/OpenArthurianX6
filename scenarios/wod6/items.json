@@ -163,7 +163,8 @@
 		"description": "This potion is bright yellow in color and viscous.",
 		"name": "Ginseng Potion",
 		"effect": {
-			"type": "recoverHP"
+			"type": "recoverHP",
+			"hpRecovery": 5
 		},
 		"spendable": true
 	},
@@ -317,6 +318,13 @@
 			"hungerRecovery": 10
 		},
 		"spendable": true
+	},
+	{
+		"id": "bedroll",
+		"appearance": "bedroll",
+		"description": "A blanket rolled up and tied, to sleep on when camping.",
+		"name": "Bedroll",
+		"isBed": true
 	},
 	{
 		"id": "emptyBucket",

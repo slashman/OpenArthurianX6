@@ -43,7 +43,8 @@
 			{ "id": "bag", "i": 163 },
 			{ "id": "carrot", "i": 39 },
 			{ "id": "milkBucket", "i": 10 },
-			{ "id": "emptyBucket", "i": 11 }
+			{ "id": "emptyBucket", "i": 11 },
+			{ "id": "bedroll", "i": 16 }
 		]
 	},
 	{

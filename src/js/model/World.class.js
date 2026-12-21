@@ -62,6 +62,16 @@ World.prototype = {
 		this.setFogColor();
 	},
 
+	/**
+	 * Moves the clock an hour forward at once, with everything that happens every hour
+	 */
+	passHour () {
+		this.currentMinuteOfDay = (this.currentMinuteOfDay + 60) % (60 * 24);
+		this.hourly();
+		this.setFogColor();
+		SkyBox.render();
+	},
+
 	hourlyNotification () {
 		OAX6.UI.player.world.hourly();
 	},

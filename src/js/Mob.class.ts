@@ -39,15 +39,16 @@ class Mob {
 	private isPanicked: boolean = false;
 	private hasBeenAttacked: boolean = false;
 	dead: boolean = false;
-	private intent: string | undefined;
+	intent: string | undefined;
 	private scheduleNextActivity: any;
 	private lastScheduledActivityId: string | undefined;
 	private hoursToWakeUp: number = 0;
-	private alignment: "player" | "enemy" | "neutral" = "neutral";
+	alignment: "player" | "enemy" | "neutral" = "neutral";
 
 	private damage: any; // Stat
 	private defense: any; // Stat
-	private hp: any; // Stat
+	hp: any; // Stat
+	hunger: any; // Stat
 	private name: string | undefined;
 
 	private executingAction: boolean = false;
@@ -606,7 +607,7 @@ class Mob {
 	/*
 	 * Relocates the mob without a tween, for example when the world loads
 	 */
-	private relocate (x: number, y: number): void {
+	public relocate (x: number, y: number): void {
 		this.x = x;
 		this.y = y;
 		this.sprite.x = this.x * 16;
@@ -1043,7 +1044,7 @@ class Mob {
 		}
 		return desc;
 	}
-	private getDescription(): string {
+	public getDescription(): string {
 		if (this.name){
 			return this.name;
 		} else {
@@ -1201,6 +1202,17 @@ class Mob {
 	}
 	private wakeUp(): void {
 		this.isAsleep = false;
+	}
+	/**
+	 * Only changes how the mob looks, for the party while it rests
+	 */
+	public showAsleep(asleep: boolean): void {
+		if (asleep) {
+			this.sprite.animations.play('sleep', 0);
+		} else {
+			this.sprite.animations.play('walk_s');
+			this.sprite.animations.stop(null, true);
+		}
 	}
 	private hourlyWakeupCheck (): void {
 		this.hoursToWakeUp--;

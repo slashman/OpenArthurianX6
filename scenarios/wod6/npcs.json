@@ -10,7 +10,8 @@
 		"items": [
 			{ "itemId": "journalOfTheQuest", "quantity": 1 },
 			{ "itemId": "magicAxe", "quantity": 1 },
-			{ "itemId": "ironBolt", "quantity": 50 }
+			{ "itemId": "ironBolt", "quantity": 50 },
+			{ "itemId": "bedroll", "quantity": 1 }
 		]
 	},
 	{
@@ -19,6 +20,9 @@
 		"type": "iolo",
 		"alignment": "player",
 		"weapon": "crossbow",
+		"items": [
+			{ "itemId": "bedroll", "quantity": 1 }
+		],
 		"dialog": [
 			{
 				"key": "greeting",

@@ -12,24 +12,19 @@ function getContents(item: Item): Item[] {
 }
 
 /**
+ * What's inside a container, and inside the containers within it
+ */
+function getAllContents(item: Item): Item[] {
+	return getContents(item).flatMap(content => [content].concat(getAllContents(content)));
+}
+
+/**
  * Lists the carried items of a type, the ones inside containers first so equipped items are taken last.
  * Containers with something inside are not included, or else their contents would be lost with them.
  */
 function findItems(player: Mob, itemId: string): Item[] {
-	const contained: Item[] = [];
-	const equipped: Item[] = [];
-	const lookInside = (container: Item) => {
-		getContents(container).forEach(item => {
-			contained.push(item);
-			lookInside(item);
-		});
-	};
-	getMembers(player).forEach(member => {
-		member.getEquippedItems().forEach(item => {
-			equipped.push(item);
-			lookInside(item);
-		});
-	});
+	const equipped: Item[] = getMembers(player).flatMap(member => member.getEquippedItems());
+	const contained = equipped.flatMap(getAllContents);
 	return contained.concat(equipped).filter(item => item.defid === itemId && getContents(item).length === 0);
 }
 
@@ -82,5 +77,12 @@ export default {
 			world.addItem(item, position.x, position.y, z);
 		}
 		return owner;
+	},
+	/**
+	 * @returns true if this party member, not the whole party, carries an item that matches
+	 */
+	memberCarries: function(member: Mob, matches: (item: Item) => boolean): boolean {
+		const equipped: Item[] = member.getEquippedItems();
+		return equipped.concat(equipped.flatMap(getAllContents)).some(matches);
 	}
 }

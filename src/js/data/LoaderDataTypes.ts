@@ -73,6 +73,7 @@ export type ItemRecord = {
 		y: number;
 	};
 	isBook?: boolean;
+	isBed?: boolean; // Resting while carrying it heals more, see rules/Rest.ts
 	title?: string;
 	contents?: string;
 	effect?: {
@@ -85,6 +86,7 @@ export type ItemRecord = {
 		keys?: number;
 		transformTo?: string;
 		hungerRecovery?: number;
+		hpRecovery?: number;
 	};
 	spendable?: boolean;
 	useOnSelf?: boolean;

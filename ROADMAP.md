@@ -20,6 +20,7 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 - [ ] **Combat depth:** hit chance, damage variation, critical hits and status effects. Attacks currently always hit, and damage is attack minus defense.
 - [ ] **Economy:** gold and shops.
 - [ ] **Magic:** spells. Mana and mana potions exist, but nothing uses mana.
+- [ ] **Beds:** resting in beds at inns and in homes, using the same rest as camping.
 - [ ] **More triggers:** map areas, item use and deaths. Triggers currently belong to NPCs and only react to player distance or combat turns.
 
 ## Polish

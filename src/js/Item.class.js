@@ -28,8 +28,9 @@ Item.prototype = {
     OAX6.UI.showMessage(mob.name + " recovers " + hungerRecovery + " hunger");
   },
   recoverHP(mob) {
-    mob.hp.increase(5);
-    OAX6.UI.showMessage(mob.name + " recovers 5 HP");
+    const hpRecovery = this.def.effect.hpRecovery;
+    mob.hp.increase(hpRecovery);
+    OAX6.UI.showMessage(mob.name + " recovers " + hpRecovery + " HP");
   },
   recoverMP(mob) {
     //TODO: Recover MP when there is MP
