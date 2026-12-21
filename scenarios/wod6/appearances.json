@@ -179,5 +179,25 @@
 			{ "id": "portraitOolo", "i": 1 },
 			{ "id": "portraitOmino", "i": 2 }
 		]
+	},
+	{
+		"tileset": "paperdolls",
+		"items": [
+			{ "id": "dollWhitePriest", "i": 60 },
+			{ "id": "dollDarkHood", "i": 90 },
+			{ "id": "dollGreenMage", "i": 120 },
+			{ "id": "dollIceMage", "i": 150 },
+			{ "id": "dollOldWizard", "i": 180 },
+			{ "id": "dollFireMage", "i": 210 },
+			{ "id": "dollJester", "i": 240 },
+			{ "id": "dollGentleman", "i": 270 },
+			{ "id": "dollBlackKnight", "i": 75 },
+			{ "id": "dollSteelKnight", "i": 105 },
+			{ "id": "dollPaladin", "i": 135 },
+			{ "id": "dollAxeFighter", "i": 165 },
+			{ "id": "dollShadowWarrior", "i": 195 },
+			{ "id": "dollSwordsman", "i": 225 },
+			{ "id": "dollArcher", "i": 255 }
+		]
 	}
 ]

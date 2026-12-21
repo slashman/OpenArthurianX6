@@ -30,6 +30,8 @@ const BODY_TYPES = {
             }
         ],
         spriteId: 'mobContainer',
+        paperdollSpriteId: 'mobContainerBack', // The same window without a figure, for mobs with a paperdoll
+        paperdollPosition: { x: 35, y: 30 }, // Top center of the figure
         size: { w: 70, h: 84 },
         closeButton: { x: 57, y: 0, w: 13, h: 13 }
     }
@@ -41,15 +43,33 @@ const BODY_TYPES = {
 function MobInventory(game, parent, containerId, mob) {
     this.sizeDef = mob.bodyType ? BODY_TYPES[mob.bodyType] : BODY_TYPES.normal;
     this.slots = this.sizeDef.slots;
-    Container.call(this, game, parent, containerId, this.sizeDef.spriteId);
+    const paperdoll = mob.getPaperdoll();
+    Container.call(this, game, parent, containerId, paperdoll ? this.sizeDef.paperdollSpriteId : this.sizeDef.spriteId);
     mob.currentMobInventoryWindow = this;
     this.mob = mob;
     this.lastItemSlot = undefined;
+    if (paperdoll) {
+        this._addPaperdoll(paperdoll);
+    }
     this._initSlots();
     this.marker.bringToTop();
 }
 
 MobInventory.prototype = Object.create(Container.prototype);
+
+/**
+ * Draws the mob's figure under the slots
+ */
+MobInventory.prototype._addPaperdoll = function(paperdollId) {
+    const appearance = OAX6.AppearanceFactory.getAppearance(paperdollId);
+    if (!appearance) {
+        throw new Error('Invalid paperdoll: [' + paperdollId + ']');
+    }
+    const { x, y } = this.sizeDef.paperdollPosition;
+    const figure = this.game.add.image(x, y, appearance.tileset, appearance.i);
+    figure.anchor.set(0.5, 0);
+    this.group.add(figure);
+};
 
 MobInventory.prototype._initSlots = function() {
     this.displayItems = {};

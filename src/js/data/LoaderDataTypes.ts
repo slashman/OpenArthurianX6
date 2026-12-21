@@ -39,6 +39,7 @@ export type MobTypeRecord = {
 	corpse: string;
 	weapon?: string;
 	portrait?: string;
+	paperdoll?: string; // Appearance id of the figure in the inventory window
 	alignment?: string;
 	intent?: string;
 	useEffect?: {
@@ -161,6 +162,7 @@ export type NPCRecord = {
 	armor?: string;
 	weapon?: string;
 	backpack?: string;
+	paperdoll?: string; // Appearance id of the figure in the inventory window, instead of its type's
 	items?: {
 		itemId: string;
 		quantity: number;

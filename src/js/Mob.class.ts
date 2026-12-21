@@ -1044,6 +1044,12 @@ class Mob {
 		OAX6.UI.showMessage(outcome);
 		PlayerStateMachine.showTargetingAgain();
 	}
+	/**
+	 * @returns the appearance id of the figure in its inventory window, if it has one
+	 */
+	public getPaperdoll(): string | undefined {
+		return (this.npcDefinition && this.npcDefinition.paperdoll) || this.definition.paperdoll;
+	}
 	public getBattleDescription(): string{
 		let desc = null;
 		if (this.name){

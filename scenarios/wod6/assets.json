@@ -21,6 +21,8 @@
     { "key": "pixeled", "type": "bitmapFont", "textureUrl": "font.png", "atlasUrl": "font.fnt" },
     { "key": "containerMedium", "type": "image", "url": "containerMedium.png" },
     { "key": "mobContainer", "type": "image", "url": "mobContainer.png" },
+    { "key": "mobContainerBack", "type": "image", "url": "mobContainerBack.png" },
+    { "key": "paperdolls", "type": "spritesheet", "url": "Denzi100508-1a.png", "width": 32, "height": 48, "offsetX": 0, "offsetY": 32 },
     { "key": "backpackContainer", "type": "image", "url": "backpack.png" },
     { "key": "gravestone", "type": "image", "url": "gravestone.png" },
     { "key": "grayFont", "type": "bitmapFont", "textureUrl": "grayFont.png", "atlasUrl": "font.fnt" },

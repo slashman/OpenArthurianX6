@@ -85,6 +85,8 @@ Defined in `scenarios/wod6/appearances.json`
 
 - The numbers refer to indexes on the tileset
 - The mob appearances include 4 frames for each direction
+- Paperdolls, the figures in the inventory windows, are listed like items
+- A spritesheet asset can set `offsetX` and `offsetY`, in pixels, if its frames don't start at the top left corner
 
 Items
 =====
@@ -118,6 +120,7 @@ Defined in `scenarios/wod6/mobTypes.json`
   - quantity: A number, or `[minimum, maximum]`. 1 by default
   - chance: Percentage, 100 by default
 - intent: 'seekPlayer', 'waitCommand', 'wander', 'combat'
+- paperdoll: Points to a paperdoll in Appearances, the figure in its inventory window. Optional, without one the window shows the default figure
 
 NPCs - Basic Data
 =================
@@ -129,6 +132,7 @@ Defined in `scenarios/wod6/npcs.json`
 - type: Points to MobTypes
 - alignment: 'player' for friendly, 'enemy' for enemy, 'neutral' for neutral. Likely to be revised
 - weapon: Points to Items
+- paperdoll: Points to a paperdoll in Appearances, the figure in its inventory window. It replaces the one of its type
 - firstTalk: Number, will talk to player first if he gets closer than this.
 - intent: Same options as MobTypes
 

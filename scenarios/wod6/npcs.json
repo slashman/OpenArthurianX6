@@ -3,6 +3,7 @@
 		"id": "avatus",
 		"name": "Avatus",
 		"type": "avatus",
+		"paperdoll": "dollSwordsman",
 		"alignment": "player",
 		"armor": "chainMail",
 		"weapon": "crossbow",
@@ -18,6 +19,7 @@
 		"id": "oolo",
 		"name": "Oolo",
 		"type": "oolo",
+		"paperdoll": "dollArcher",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
@@ -187,6 +189,7 @@
 		"name": "Omino",
 		"description": "A Wise Man denied his Homeland.",
 		"type": "omino",
+		"paperdoll": "dollAxeFighter",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
@@ -334,6 +337,7 @@
 		"name": "Corvus",
 		"description": "A member of the Oritannian Resistance.",
 		"type": "corvus",
+		"paperdoll": "dollShadowWarrior",
 		"alignment": "player",
 		"weapon": "crossbow",
 		"items": [
