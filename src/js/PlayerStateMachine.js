@@ -232,14 +232,27 @@ const PlayerStateMachine = {
         }
     },
 
+    /**
+     * Attacks a position picked with the cursor, within the range of the equipped weapon.
+     * Melee reaches the 8 surrounding tiles, ranged weapons reach as far as attackToPosition allows
+     */
     attackCommand: function(){
-        return this._selectDirection('Attack').then(dir => {
-            if (dir !== null) {
-                const activeMob = OAX6.UI.activeMob || this.player;
-                return activeMob.attackOnDirection(dir.x, dir.y);
-            } else {
-                // ??? Is flow controlled?
+        const activeMob = OAX6.UI.activeMob || this.player;
+        const weapon = activeMob.getWeapon();
+        const isRanged = weapon && weapon.def.range > 1;
+        const isAdjacent = (x, y) => Math.max(Math.abs(x - activeMob.x), Math.abs(y - activeMob.y)) <= 1;
+        const isInRange = isRanged
+            ? (x, y) => isAdjacent(x, y) || Geo.flatDist(activeMob.x, activeMob.y, x, y) <= weapon.def.range
+            : isAdjacent;
+        return this._selectPosition('Attack', isInRange).then(position => {
+            if (position === null || (position.x === activeMob.x && position.y === activeMob.y)) {
+                activeMob.reportAction("Canceled");
+                return;
             }
+            if (isRanged) {
+                return activeMob.attackToPosition(position.x, position.y);
+            }
+            return activeMob.attackOnDirection(position.x - activeMob.x, position.y - activeMob.y);
         }).then(()=>{
             this.resetState();
         });
@@ -295,7 +308,10 @@ const PlayerStateMachine = {
         });
     },
 
-    _selectPosition(verb) {
+    /**
+     * @param isInRange optional (x, y) => boolean, the cursor doesn't move to positions out of range
+     */
+    _selectPosition(verb, isInRange) {
         const activeMob = OAX6.UI.activeMob || this.player;
         return new Promise((resolve)=>{
             this.switchState(PlayerStateMachine.TARGETTING);
@@ -311,9 +327,13 @@ const PlayerStateMachine = {
                 if (cancelled) {
                     return;
                 }
-                cursor.x += dir.x;
-                cursor.y += dir.y;
-                //TODO: Limit based on mob's range
+                const x = cursor.x + dir.x;
+                const y = cursor.y + dir.y;
+                if (isInRange && !isInRange(x, y)) {
+                    return;
+                }
+                cursor.x = x;
+                cursor.y = y;
                 OAX6.UI.showIcon(4, cursor.x, cursor.y);
             });
             this.setActionCallback((cancelled) => {
@@ -349,23 +369,6 @@ const PlayerStateMachine = {
         });
     },
 
-    rangedAttackCommand: function(){
-        const activeMob = OAX6.UI.activeMob || this.player;
-        return this._selectPosition('Attack').then(position => {
-            if (position !== null) {
-                return activeMob.attackToPosition(position.x, position.y).then(done => {
-                    if (!done) {
-                        this.resetState();
-                        OAX6.UI.hideIcon();
-                    }
-                });
-            } else {
-                this.resetState();
-                OAX6.UI.hideIcon();
-                this.player.reportAction("Canceled");
-            }
-        });
-    },
     talkCommand(){
         return this._selectPosition('Talk').then(position => {
             if (position != null) {
@@ -554,9 +557,7 @@ const PlayerStateMachine = {
                         return endedCombat;
                     }
                 } else if (keyCode === Phaser.KeyCode.A){
-                    return this.attackCommand(); //TODO: Instead of a direction, this should allow targetting based on range (Similar to R)
-                } else if (keyCode === Phaser.KeyCode.R) { // Ranged Attack
-                    return this.rangedAttackCommand();
+                    return this.attackCommand();
                 } else if (keyCode === Phaser.KeyCode.T) {
                     return this.talkCommand();
                 } else if (keyCode === Phaser.KeyCode.G){

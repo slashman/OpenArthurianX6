@@ -822,7 +822,7 @@ class Mob {
 		}
 		
 	}
-	private async attackToPosition(x: number, y: number): Promise<boolean>{
+	public async attackToPosition(x: number, y: number): Promise<boolean>{
 		const weapon = this.getWeapon();
 		const range = weapon ? (weapon.def.range || 1) : 1;
 		const dist = Geo.flatDist(this.x, this.y, x, y);
@@ -932,7 +932,7 @@ class Mob {
 		}
 	}
 
-	private async attackOnDirection(dx: number, dy: number){
+	public async attackOnDirection(dx: number, dy: number){
 		return this._attackPosition(this.x + dx, this.y + dy);
 	}
 	private async _attackPosition(x: number, y: number){
@@ -1125,7 +1125,7 @@ class Mob {
 		items.forEach(item => this.removeItem(item));
 		return items;
 	}
-	private getWeapon(): any {
+	public getWeapon(): any {
 		return this.getItemAtSlot('rightHand');
 	}
 	private setWeapon(item: any): void {
