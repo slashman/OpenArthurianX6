@@ -394,6 +394,11 @@ const PlayerStateMachine = {
         }).then(()=>{
             OAX6.UI.showMessage("Game Saved.");
             this.resetState();
+        }).catch(error => {
+            // Give control back, or else the game would be stuck
+            console.error('Saving failed', error);
+            OAX6.UI.showMessage("Could not save the game.");
+            this.resetState();
         });
     },
 
