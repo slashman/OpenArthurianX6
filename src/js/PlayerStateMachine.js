@@ -881,10 +881,11 @@ const PlayerStateMachine = {
         }
     },
 
-    isPartyDead: function() {
-        var partyDead = this.player.party.find(m=>m.hp.current>0) === undefined;
-
-        return this.player.hp.current <= 0 && partyDead;
+    /**
+     * @returns true once the player is dead, see Mob.checkForGameOver
+     */
+    isGameOver: function() {
+        return this.player.dead;
     },
 
     allowMobsActing() {

@@ -1065,8 +1065,8 @@ class Mob {
 		PartyStatus.removeMob(mob);
 	}
 	private checkForGameOver(): void {
-		const player = OAX6.UI.player;
-		if (player.dead && !player.party.find((p: Mob) => !p.dead)) {
+		// The game is over when the player dies, even if some companions are still alive
+		if (this === OAX6.UI.player) {
 			MessageBox.showMessage("GAME OVER!");
 		}
 	}

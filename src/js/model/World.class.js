@@ -110,7 +110,7 @@ World.prototype = {
 			// This world is no longer active, so stop processing the queue
 			return;
 		}
-		if (OAX6.PlayerStateMachine.isPartyDead()) { return; }
+		if (OAX6.PlayerStateMachine.isGameOver()) { return; }
 		if (OAX6.PlayerStateMachine.state !== OAX6.PlayerStateMachine.COMBAT) {
 			// There was a state transition and the world is no longer
 			// in charge of handling the mob actions
