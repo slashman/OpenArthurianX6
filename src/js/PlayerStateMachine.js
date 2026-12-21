@@ -150,7 +150,8 @@ const PlayerStateMachine = {
 
     switchState: function(stateId) {
         //TODO: Maybe restrict switches, like don't switch to dialog from combat
-        if (stateId == this.stateStack[this.stateStack.length - 1]) {
+        if (stateId == this.state) {
+            // Already there, e.g. opening another inventory: one resetState must still take it back
             return;
         }
         this.stateStack.push(this.state);
