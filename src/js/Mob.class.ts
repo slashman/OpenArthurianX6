@@ -5,7 +5,6 @@ import Random from './Random';
 import Timer from './Timer';
 import PlayerStateMachine from './PlayerStateMachine';
 import Geo from './Geo';
-import MessageBox from './MessageBox';
 import PartyStatus from './ui/PartyStatus';
 import Constants from './Constants';
 import Loot from './Loot';
@@ -1067,7 +1066,7 @@ class Mob {
 	private checkForGameOver(): void {
 		// The game is over when the player dies, even if some companions are still alive
 		if (this === OAX6.UI.player) {
-			MessageBox.showMessage("GAME OVER!");
+			OAX6.UI.showGameOver();
 		}
 	}
 	private activateParty(): void {

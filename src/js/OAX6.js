@@ -87,6 +87,24 @@ const OAX6 = {
 		WorldLoader.restoreWorld(player.world);
 		UI.updateFOV();
 		UI.restoreComponentState();
+	},
+	/**
+	 * Ends the game being played and shows the title screen, as when the game was launched.
+	 *
+	 * It does so by reloading the page, on purpose: the state of a game is spread over many
+	 * singletons (UI, PlayerStateMachine, Bus listeners, factories, Timer, ChunkLoader, Phaser
+	 * display groups...) and mobs keep acting on their own, so resetting it all by hand would
+	 * need a teardown for each of them, kept up to date with every new feature, and anything
+	 * missed would leak into the next game. A reload can't miss anything, and the assets come
+	 * from the cache.
+	 *
+	 * Anything that leaves the current game should go through here (game over, and in the
+	 * future quitting to the title or loading a saved game during play, which can reload with
+	 * a note of the game to load). Only replace this with a real reset if keeping something
+	 * across games is needed, like music that doesn't restart.
+	 */
+	returnToTitle: function() {
+		window.location.reload();
 	}
 };
 

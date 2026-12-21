@@ -529,8 +529,16 @@ const UI = {
   },
 
   showScene(sceneId) {
-    const scene = OAX6.runner.scenarioInfo.scenes[sceneId];
-    this.currentScene = scene;
+    return this.showMessages(OAX6.runner.scenarioInfo.scenes[sceneId]);
+  },
+
+  /**
+   * Shows the messages one by one, the player dismisses each
+   *
+   * @returns a promise resolved once the last one is dismissed
+   */
+  showMessages(messages) {
+    this.currentScene = messages;
     this.currentSceneIndex = -1;
     return new Promise(outstandingPromise => {
 	  this.outstandingPromise = outstandingPromise;
@@ -551,6 +559,14 @@ const UI = {
         this.outstandingPromise();
       }
     }
+  },
+
+  /**
+   * Tells the player the game is over, then goes back to the title screen
+   */
+  async showGameOver() {
+    await this.showMessages(["GAME OVER!"]);
+    OAX6.runner.returnToTitle();
   },
   restoreComponentState() {
   	PartyStatus.addMob(this.player);
