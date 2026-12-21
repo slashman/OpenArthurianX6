@@ -1113,6 +1113,7 @@ class Mob {
 		const currentItem = this.bodySlots[slotId];
 		if (currentItem) {
 			currentItem.currentSlotId = false;
+			delete currentItem.currentMobInventoryWindow; // Or else closing the window wouldn't clear it
 		}
 		delete this.bodySlots[slotId];
 	}
@@ -1255,7 +1256,8 @@ circular.registerClass('Mob', Mob, {
 		sprite: true,
 		definition: true,
 		npcDefinition: true,
-		isActive: true // Nobody is acting when a game is loaded
+		isActive: true, // Nobody is acting when a game is loaded
+		currentMobInventoryWindow: true // UI, see MobInventory
 	},
 	reviver(mob: Mob, data: any) {
 		mob.definition = OAX6.MobFactory.getDefinition(mob.defid);

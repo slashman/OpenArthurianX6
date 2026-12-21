@@ -5,7 +5,11 @@ function Inventory () {
     this._c = circular.register('Inventory');
 }
 
-circular.registerClass('Inventory', Inventory);
+circular.registerClass('Inventory', Inventory, {
+    transients: {
+        currentContainerWindow: true // UI, see GridContainer
+    }
+});
 
 Inventory.prototype = {
     addItem: function(item) {

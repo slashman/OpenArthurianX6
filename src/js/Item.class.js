@@ -8,7 +8,8 @@ function Item(){
 circular.registerClass('Item', Item, {
   transients: {
     sprite: true,
-    def: true
+    def: true,
+    currentMobInventoryWindow: true // UI, see MobInventory
   },
   reviver: function(item, data) {
   	item.def = OAX6.ItemFactory.getDefinition(item.defid);
