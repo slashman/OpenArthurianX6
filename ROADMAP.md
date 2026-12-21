@@ -9,7 +9,8 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 - [x] **Items in dialogs:** NPCs can give items, take them, and check what the party carries.
 - [x] **Loot:** dead mobs leave a body with what they carried and random extras inside.
 - [ ] **Healing and rest:** add camping or sleeping for the party. Potions are the only healing so far.
-- [ ] **Game over and endings:** offer to reload or return to the title when the party dies, instead of only showing "GAME OVER!". Add a victory ending.
+- [X] **Game over:** the player's death ends the game, and dismissing the message goes back to the title screen.
+- [ ] **Victory:** Add a victory ending.
 - [x] **Companions on stairs:** the party follows the player between floors.
 
 ## Needed for a longer RPG
@@ -38,4 +39,4 @@ The engine can already carry a short, story-driven adventure: exploration, dialo
 
 The first four should be enough for a one-hour game with hand-placed monsters.
 
-Let a small quest drive the work, such as "Iolo asks you to recover something from Covetous", and build only what it needs. The cave is already connected to Yew Road and has no monsters or items yet.
+Let a small quest drive the work and build only what it needs. One is already in place: Iolo's lute is in Covetous, guarded by skeletons, and Iolo's dialog reacts to getting it back. The cave is connected to Yew Road. Resting after that fight is a natural first use for healing and rest, and returning the lute could lead to the victory ending.
