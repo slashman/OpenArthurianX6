@@ -988,18 +988,23 @@ class Mob {
 		let damage = combinedDamage - combinedDefense;
 		if (damage < 0)
 			damage = 0;
+		// The outcome must be read before the next turn or the end of the combat replaces it
 		if (damage === 0){
 			this.reportOutcome(mob.getDescription()+" shrugs off the attack!");
-			return Timer.delay(500);
+			return Timer.delay(OUTCOME_DELAY);
 		}
-		let proportion = damage / mob.hp.max;
-		if (proportion > 1){
-			proportion = 1;
+		const kills = damage >= mob.hp.current;
+		if (!kills) {
+			// When it kills, "dies" says it all, see _damage
+			let proportion = damage / mob.hp.max;
+			if (proportion > 1){
+				proportion = 1;
+			}
+			proportion = Math.floor(proportion * 100 / 25);
+			this.reportOutcome(mob.getDescription()+" is "+ATTACK_DESCRIPTIONS[proportion]+"wounded.");
 		}
-		proportion = Math.floor(proportion * 100 / 25);
-		this.reportOutcome(mob.getDescription()+" is "+ATTACK_DESCRIPTIONS[proportion]+"wounded.");
 		mob._damage(damage);
-		return Timer.delay(100);
+		return Timer.delay(kills ? DEATH_DELAY : OUTCOME_DELAY);
 	}
 	// Make the mob disappear from the world (like death, but without a corpse or anything.)
 	private vanish(): void {
@@ -1242,6 +1247,9 @@ class Mob {
 		return this.baseSightRange - malus;
 	}
 }
+
+const OUTCOME_DELAY = 1200; // Time to read what an attack did
+const DEATH_DELAY = 1500;
 
 const ATTACK_DESCRIPTIONS = [
 	"barely ",
