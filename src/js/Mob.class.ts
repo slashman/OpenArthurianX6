@@ -964,7 +964,10 @@ class Mob {
 		if (mob.alignment === Constants.Alignments.NEUTRAL) {
 			mob.isPanicked = true;
 		}
-		if (mob.alignment === Constants.Alignments.NEUTRAL || mob.alignment === this.alignment) {
+		// Party members take friendly fire but stay in the party's side, or else combat would never end
+		const turnsAgainst = mob.alignment === Constants.Alignments.NEUTRAL ||
+			(mob.alignment === this.alignment && !mob.isPartyMember());
+		if (turnsAgainst) {
 			if (this.alignment == Constants.Alignments.ENEMY) {
 				mob.alignment = 'player';
 			} else {
