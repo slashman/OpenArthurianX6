@@ -87,16 +87,10 @@
 								"type": "setFlag",
 								"flagName": "ioloLuteReturned"
 							},
-							"Please take these, they shall serve thee better than me.",
+							"Sit with me a while, my friend. This calls for a song.",
 							{
-								"type": "giveItem",
-								"itemId": "ironBolt",
-								"quantity": 10
-							},
-							{
-								"type": "giveItem",
-								"itemId": "yellowPotion",
-								"quantity": 2
+								"type": "endGame",
+								"scene": "victory"
 							}
 						]
 					},
