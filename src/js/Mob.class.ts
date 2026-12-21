@@ -850,8 +850,8 @@ class Mob {
 			// Here we must check in advance if this attack will trigger the combat mode!
 			// We cannot wait til the projectile animation is over!
 			var mob = this.world.getMobAt(x, y, this.z);
-			if (mob && PlayerStateMachine.state === PlayerStateMachine.WORLD) {
-				PlayerStateMachine.startCombat(true);
+			if (mob) {
+				PlayerStateMachine.requestCombat(true);
 			}
 			return weapon.playProjectileAnimation(ammo, this.x, this.y, x, y).then(()=> {
 				if (ammo.def.throwable) {
@@ -957,10 +957,8 @@ class Mob {
 	}
 	private async attack(mob: Mob){
 		mob.hasBeenAttacked = true;
-		if (PlayerStateMachine.state === PlayerStateMachine.WORLD){
-			//TODO: Should only happen if party member was attacked.
-			PlayerStateMachine.startCombat(true);
-		}
+		//TODO: Should only happen if party member was attacked.
+		PlayerStateMachine.requestCombat(true);
 		if (mob.alignment === Constants.Alignments.NEUTRAL) {
 			mob.isPanicked = true;
 		}
@@ -1033,6 +1031,7 @@ class Mob {
 	}
 	private reportOutcome(outcome: any): void {
 		OAX6.UI.showMessage(outcome);
+		PlayerStateMachine.showTargetingAgain();
 	}
 	public getBattleDescription(): string{
 		let desc = null;

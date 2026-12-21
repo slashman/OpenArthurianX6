@@ -27,6 +27,9 @@ const PlayerStateMachine = {
     actionEnabled: false,
     executingAction: false, // Is an action of the player in progress? (i.e. walking a step)
     combatWaitingForPlayer: false, // Combat will start as soon as the action in progress is over
+    pendingCombat: null, // Combat requested while the player was busy, e.g. picking a target, see requestCombat
+    targeting: null, // While the player picks a target: its prompt, like "Attack - Where?", and cursor. See showTargetingAgain
+    targetingTimer: 0,
 
     init: function(game) {
         this.game = game;
@@ -306,14 +309,20 @@ const PlayerStateMachine = {
      */
     _selectDirection(verb) {
         const activeMob = OAX6.UI.activeMob || this.player;
-        return new Promise((resolve)=>{
+        return new Promise((resolveSelection)=>{
+            const resolve = value => {
+                this.targeting = null;
+                resolveSelection(value);
+            };
             this.switchState(PlayerStateMachine.TARGETTING);
             this.actionEnabled = false;
-            activeMob.reportAction(verb + " - Where?");
+            this.targeting = { prompt: verb + " - Where?", icon: { index: 3, x: activeMob.x, y: activeMob.y } };
+            activeMob.reportAction(this.targeting.prompt);
             OAX6.UI.hideMarker();
             OAX6.UI.showIcon(3, activeMob.x, activeMob.y);
             this.setDirectionCallback((dir, cancelled) => {
                 OAX6.UI.hideIcon();
+                this.targeting = null; // Picked, it's not to be shown again
                 this.clearDirectionCallback();
                 if (cancelled) {
                     return resolve(null);
@@ -329,15 +338,21 @@ const PlayerStateMachine = {
      */
     _selectPosition(verb, isInRange) {
         const activeMob = OAX6.UI.activeMob || this.player;
-        return new Promise((resolve)=>{
+        return new Promise((resolveSelection)=>{
+            const resolve = value => {
+                this.targeting = null;
+                resolveSelection(value);
+            };
             this.switchState(PlayerStateMachine.TARGETTING);
             this.actionEnabled = false;
-            activeMob.reportAction(verb + " - Where?");
-            OAX6.UI.hideMarker();
             let cursor = {
+                index: 4,
                 x: activeMob.x,
                 y: activeMob.y
             };
+            this.targeting = { prompt: verb + " - Where?", icon: cursor };
+            activeMob.reportAction(this.targeting.prompt);
+            OAX6.UI.hideMarker();
             OAX6.UI.showIcon(4, cursor.x, cursor.y);
             this.setDirectionCallback((dir, cancelled) => {
                 if (cancelled) {
@@ -356,10 +371,7 @@ const PlayerStateMachine = {
                 this.clearDirectionCallback();
                 this.clearActionCallback();
                 OAX6.UI.hideIcon();
-                if (cancelled) {
-                    resolve(null);
-                }
-                resolve(cursor);
+                resolve(cancelled ? null : { x: cursor.x, y: cursor.y });
             });
         });
     },
@@ -557,6 +569,9 @@ const PlayerStateMachine = {
         if (this.executingAction) {
             return; // One action at a time
         }
+        if (this.pendingCombat && this.state === PlayerStateMachine.WORLD) {
+            return this.startCombat(this.pendingCombat.ensurePlayerFirst);
+        }
         this.executingAction = true;
         Promise.resolve()
         .then(()=>{
@@ -747,7 +762,42 @@ const PlayerStateMachine = {
         Rest.rest(this.player, hours);
     },
 
+    /**
+     * Something happening in the world, like being hit, replaced the prompt and the cursor while the player
+     * picks a target: shows them again once the last of those messages could be read
+     */
+    showTargetingAgain: function() {
+        const targeting = this.targeting;
+        if (!targeting) {
+            return;
+        }
+        const timer = ++this.targetingTimer;
+        Timer.delay(1500).then(() => {
+            if (this.targeting === targeting && this.targetingTimer === timer) {
+                OAX6.UI.showMessage(targeting.prompt);
+                const { index, x, y } = targeting.icon;
+                OAX6.UI.showIcon(index, x, y); // Where the player left it
+            }
+        });
+    },
+
+    /**
+     * Starts a combat for an attack, unless there's one already. If the player is busy, for example
+     * picking a target, it starts once the game is back to exploring
+     */
+    requestCombat: function(ensurePlayerFirst) {
+        if (this.state === PlayerStateMachine.WORLD) {
+            return this.startCombat(ensurePlayerFirst);
+        }
+        const isCombat = state => state === PlayerStateMachine.COMBAT || state === PlayerStateMachine.COMBAT_SYNC;
+        if (isCombat(this.state) || isCombat(this.stateStack[this.stateStack.length - 1])) {
+            return; // Already fighting, or busy during a combat turn
+        }
+        this.pendingCombat = { ensurePlayerFirst };
+    },
+
     startCombat: function(ensurePlayerFirst){
+        this.pendingCombat = null;
         OAX6.UI.modeLabel.text = 'Combat';
         this.actionEnabled = false;
         this.playerGoesFirst = ensurePlayerFirst || Random.chance(50);
