@@ -248,16 +248,29 @@ const PlayerStateMachine = {
             ? (x, y) => isAdjacent(x, y) || Geo.flatDist(activeMob.x, activeMob.y, x, y) <= weapon.def.range
             : isAdjacent;
         return this._selectPosition('Attack', isInRange).then(position => {
+            // Returns false when there was no attack, so the turn isn't lost
             if (position === null || (position.x === activeMob.x && position.y === activeMob.y)) {
                 activeMob.reportAction("Canceled");
-                return;
+                return false;
             }
             if (isRanged) {
                 return activeMob.attackToPosition(position.x, position.y);
             }
             return activeMob.attackOnDirection(position.x - activeMob.x, position.y - activeMob.y);
-        }).then(()=>{
+        }).then(acted => {
             this.resetState();
+            if (acted !== false) {
+                return;
+            }
+            if (this.state !== PlayerStateMachine.COMBAT) {
+                return false;
+            }
+            // Still the same turn: let the outcome be read, then ask again. Input waits until then
+            return Timer.delay(1000).then(() => {
+                OAX6.UI.showMessage(activeMob.getBattleDescription() + ":");
+                OAX6.UI.locateMarker(activeMob); // Targeting hid it
+                return false;
+            });
         });
     },
 

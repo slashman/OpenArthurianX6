@@ -1034,7 +1034,7 @@ class Mob {
 	private reportOutcome(outcome: any): void {
 		OAX6.UI.showMessage(outcome);
 	}
-	private getBattleDescription(): string{
+	public getBattleDescription(): string{
 		let desc = null;
 		if (this.name){
 			desc = this.name;
