@@ -1,2 +1,14 @@
 Bugs
- Sprites get out of sync when entering and leaving combat quickly using C (check case of neutral enemies around)
+
+Features
+ Resurrection point: instead of game over when the player dies, wake the player and the party up at a place set in scenario.json, healed (like Lord British's castle in Ultima VI or Intanya's hut in The Savage Empire). Decide what happens to companions that were still alive elsewhere and to the enemies of the fight. Keep game over (OAX6.returnToTitle) for scenarios that don't set one
+ Hovering an item with the mouse shows a tooltip with its name
+
+Refactoring
+ Convert Item.class.js to TypeScript, then use its type instead of "type Item = any" in Loot.ts and PartyItems.ts
+ Convert Stat.class.js to TypeScript, then type all references to it, such as the "any // Stat" members in Mob.class.ts. Typing would have caught hunger being set through a "currentValue" that Stat doesn't have
+ Split Mob.class.ts using composition, one commit at a time and without changing behavior:
+  1. Party: class for the player and its companions, kept in player.party. Takes over PartyItems.ts, the party methods in Mob and World.isNearParty
+  2. Equipment: bodySlots, weapon/armor/backpack, adding and removing items, ammunition
+  3. Then evaluate Activation (keepActing, stopIfNeeded), Schedule, and AI last since it's the most tangled
+  Party and Equipment change the format of saved games: do them close together and increase SAVEGAME_VERSION
